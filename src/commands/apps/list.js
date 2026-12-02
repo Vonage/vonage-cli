@@ -6,7 +6,9 @@ import { Client } from '@vonage/server-client';
 import { listApplications } from '../../apps/display.js';
 import { capabilities, getAppCapabilities } from '../../apps/capabilities.js';
 import { apiSecret, apiKey } from '../../credentialFlags.js';
+import { json as jsonFlag, yaml as yamlFlag } from '../../commonFlags.js';
 import { dumpCommand } from '../../ux/dump.js';
+import { interactiveListApplications } from '../../apps/interactive.js';
 
 const coerceCapability = (capability) => {
   // Determine if we are looking for a single capability, multiple
@@ -68,6 +70,15 @@ export const desc = 'List applications';
 export const builder = (yargs) => yargs.options({
   'api-key': apiKey,
   'api-secret': apiSecret,
+  'json': jsonFlag,
+  'yaml': yamlFlag,
+  'interactive': {
+    alias: 'i',
+    describe: 'Interactively browse and manage applications',
+    type: 'boolean',
+    conflicts: ['json', 'yaml'],
+    group: 'UX',
+  },
   ...flags,
 })
   .example(
@@ -139,5 +150,10 @@ export const handler = async (argv) => {
     return;
   }
 
-  await listApplications(apps);
+  if (argv.interactive) {
+    await interactiveListApplications(apps, argv);
+    return;
+  }
+
+  listApplications(apps);
 };
