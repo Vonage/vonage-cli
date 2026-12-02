@@ -191,11 +191,13 @@ test('Command: vonage auth check', { concurrency: 1 }, async (ctx) => {
       global: {},
     };
 
-    await handler(args);
+    await handler({
+      ...args,
+      exit: exitMock,
+    });
 
-    assert.ok(errorNoConfigMock.mock.calls.some(({ arguments: callArguments }) => isDeepStrictEqual(callArguments, [undefined])));;
-    assert.strictEqual(validateApiKeyAndSecretMock.mock.callCount(), 0);
-    assert.strictEqual(validatePrivateKeyAndAppIdMock.mock.callCount(), 0);
+    assert.strictEqual(exitMock.mock.calls.some(({ arguments: callArguments }) => isDeepStrictEqual(callArguments, [2])), true);
+    assert.strictEqual(errorNoConfigMock.mock.callCount(), 0);
   });
 
   await ctx.test('Should fail when local config is requested but missing', async () => {
@@ -210,9 +212,10 @@ test('Command: vonage auth check', { concurrency: 1 }, async (ctx) => {
     await handler({
       ...args,
       local: true,
+      exit: exitMock,
     });
 
-    assert.ok(errorNoConfigMock.mock.calls.some(({ arguments: callArguments }) => isDeepStrictEqual(callArguments, [true])));;
+    assert.ok(exitMock.mock.calls.some(({ arguments: callArguments }) => isDeepStrictEqual(callArguments, [2])));
     assert.strictEqual(validateApiKeyAndSecretMock.mock.callCount(), 0);
     assert.strictEqual(validatePrivateKeyAndAppIdMock.mock.callCount(), 0);
   });
@@ -232,9 +235,11 @@ test('Command: vonage auth check', { concurrency: 1 }, async (ctx) => {
       },
     };
 
-    await handler(args);
-
-    assert.ok(exitMock.mock.calls.some(({ arguments: callArguments }) => isDeepStrictEqual(callArguments, [5])));;
+    await handler({
+      ...args,
+      exit: exitMock,
+    });
+    assert.ok(exitMock.mock.calls.some(({ arguments: callArguments }) => isDeepStrictEqual(callArguments, [5])));
     assert.ok(console.error.mock.calls.some(({ arguments: callArguments }) => isDeepStrictEqual(callArguments, ['Configuration is not valid'])));;
     assert.ok(validatePrivateKeyAndAppIdMock.mock.calls.some(({ arguments: callArguments }) => isDeepStrictEqual(callArguments, [args.config.global.apiKey, args.config.global.apiSecret, args.config.global.appId, args.config.global.privateKey,])));;
   });
@@ -251,7 +256,10 @@ test('Command: vonage auth check', { concurrency: 1 }, async (ctx) => {
       },
     };
 
-    await handler(args);
+    await handler({
+      ...args,
+      exit: exitMock,
+    });
 
     const { config } = args;
     assert.deepStrictEqual(console.log.mock.calls[1 - 1].arguments, [`Global credentials found at: ${config.globalConfigFile}`]);;

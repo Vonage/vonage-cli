@@ -4,18 +4,16 @@ import { descriptionList } from '../ux/descriptionList.js';
 import { redact } from '../ux/redact.js';
 
 /**
-  * Prints out the auth information
+  * Formats auth information for display.
   *
   * @param { Object } config - The auth config
   * @param { boolean } noRedact - Set to true to show the API secret
   */
-export const dumpAuth = (config, noRedact=false) => {
+export const formatAuth = (config, noRedact = false) => {
   const dumpConfig = Client.transformers.camelCaseObjectKeys(config);
   let privateKey = dumpConfig.privateKey ? 'Is Set' : null;
 
-  console.debug('privateKey', privateKey);
-
-  switch(true) {
+  switch (true) {
     case noRedact === true:
       privateKey = dumpConfig.privateKey;
       break;
@@ -52,5 +50,9 @@ export const dumpAuth = (config, noRedact=false) => {
     output['Private Key'] = dumpValue(privateKey);
   }
 
-  console.log(descriptionList(output));
+  return descriptionList(output);
+};
+
+export const dumpAuth = (config, noRedact = false) => {
+  console.log(formatAuth(config, noRedact));
 };
