@@ -12,7 +12,7 @@ const renderView = (view, argv) => {
   return view.render();
 };
 
-export const withView = (controller) => async (argv) => {
+export const withView = (controller) => async (argv = {}) => {
   try {
     const view = await controller(argv);
     return renderView(view, argv);

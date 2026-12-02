@@ -16,12 +16,16 @@ const displayNumber = (number = {}, fields = []) => Object.assign({
   ...(fields.includes('voice_status_callback') ? { 'Voice Status Callback': number.voiceStatusCallback } : {}),
 });
 
-const displayNumbers = async (numbers = [], fields = []) => {
+export const formatNumbers = async (numbers = [], fields = []) => {
   if (numbers.length > 0) {
-    console.log(await table(numbers.map((number) => displayNumber(
-      number,
-      fields,
-    ))));
+    return table(numbers.map((number) => displayNumber(number, fields)));
+  }
+};
+
+export const displayNumbers = async (numbers = [], fields = []) => {
+  const output = await formatNumbers(numbers, fields);
+  if (output) {
+    console.log(output);
   }
 };
 
@@ -37,8 +41,7 @@ export const displayFullNumber = (number) => displayNumber(
     'voice_callback_type',
     'voice_callback_value',
     'voice_status_callback',
-  ]);
+  ],
+);
 
 export { displayNumber };
-
-export { displayNumbers };

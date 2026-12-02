@@ -3,32 +3,27 @@ import { redact } from '../ux/redact.js';
 import { indentLines } from '../ux/indentLines.js';
 import { descriptionList } from '../ux/descriptionList.js';
 
-const userSummary = ({
-  name,
-  id,
-  displayName,
-} = {}) =>
-  Object.fromEntries([
-    ['User ID', id],
-    ['Name', name],
-    ['Display Name', displayName],
-  ]);
+export const userSummary = ({ name, id, displayName } = {}) => Object.fromEntries([
+  ['User ID', id],
+  ['Name', name],
+  ['Display Name', displayName],
+]);
 
-const fullUser = ({imageUrl, properties, ...rest}) => ({
+const fullUser = ({ imageUrl, properties, ...rest }) => ({
   ...userSummary(rest),
   ['Image URL']: imageUrl,
   ['Time to Live']: properties?.ttl,
 });
 
-const userSIPChannelLines = ({sip}) => sip
+const userSIPChannelLines = ({ sip }) => sip
   ? [
     chalk.underline('SIP'),
     indentLines(
-      sip.map(({uri, username, password}) =>
+      sip.map(({ uri, username, password }) =>
         descriptionList({
-          ['URI']: uri,
-          ['Username']: username,
-          ['Password']: redact(password),
+          URI: uri,
+          Username: username,
+          Password: redact(password),
         }) + '\n',
       ).join('\n'),
     ),
@@ -41,140 +36,84 @@ const userWebsocketChannelHeaderLines = (headers) => headers
     chalk.bold.underline('Headers'),
     indentLines(
       Object.entries(headers).map(([key, value]) =>
-        descriptionList({
-          [key]: value,
-        }) + '\n',
+        descriptionList({ [key]: value }) + '\n',
       ).join('\n'),
     ),
   ].join('\n')
   : [];
 
-const userWebsocketChannelLines = ({websocket}) => websocket
+const userWebsocketChannelLines = ({ websocket }) => websocket
   ? [
     chalk.underline('Web Socket'),
     indentLines(
-      websocket.map(({uri, contentType, headers}) =>
+      websocket.map(({ uri, contentType, headers }) =>
         descriptionList({
-          ['URL']: uri,
-          ['Content Type']: contentType,
+          URL: uri,
+          'Content Type': contentType,
         }) + userWebsocketChannelHeaderLines(headers),
       ).join('\n'),
     ),
   ].join('\n')
   : null;
 
-const userPSTNChannelLines = ({pstn}) => pstn
-  ? [
-    chalk.underline('PSTN'),
-    indentLines(
-      pstn.map(({number}) =>
-        descriptionList({
-          ['Number']: number,
-        }),
-      ).join('\n'),
-    ),
-    '',
-  ].join('\n')
-  : null;
+const channelLines = (channels = {}) => [
+  indentLines(channels.pstn
+    ? [
+      chalk.underline('PSTN'),
+      indentLines(channels.pstn.map(({ number }) => descriptionList({ Number: number })).join('\n')),
+      '',
+    ].join('\n')
+    : null),
+  indentLines(userSIPChannelLines(channels)),
+  indentLines(userWebsocketChannelLines(channels)),
+  indentLines(channels.sms
+    ? [
+      chalk.underline('SMS'),
+      indentLines(channels.sms.map(({ number }) => descriptionList({ Number: number })).join('\n')),
+      '',
+    ].join('\n')
+    : null),
+  indentLines(channels.mms
+    ? [
+      chalk.underline('MMS'),
+      indentLines(channels.mms.map(({ number }) => descriptionList({ Number: number })).join('\n')),
+      '',
+    ].join('\n')
+    : null),
+  indentLines(channels.whatsapp
+    ? [
+      chalk.underline('WhatsApp'),
+      indentLines(channels.whatsapp.map(({ number }) => descriptionList({ Number: number })).join('\n')),
+      '',
+    ].join('\n')
+    : null),
+  indentLines(channels.viber
+    ? [
+      chalk.underline('Viber'),
+      indentLines(channels.viber.map(({ number }) => descriptionList({ Number: number })).join('\n')),
+      '',
+    ].join('\n')
+    : null),
+  indentLines(channels.messenger
+    ? [
+      chalk.underline('Messenger'),
+      indentLines(channels.messenger.map(({ id }) => descriptionList({ Id: id })).join('\n')),
+      '',
+    ].join('\n')
+    : null),
+].filter((line) => line);
 
-const userSMSChannelLines = ({sms}) => sms
-  ? [
-    chalk.underline('SMS'),
-    indentLines(
-      sms.map(({number}) =>
-        descriptionList({
-          ['Number']: number,
-        }),
-      ).join('\n'),
-    ),
-    '',
-  ].join('\n')
-  : null;
+export const formatFullUser = (user) => descriptionList(fullUser(user));
 
-const userMMSChannelLines = ({mms}) => mms
-  ? [
-    chalk.underline('MMS'),
-    indentLines(
-      mms.map(({number}) =>
-        descriptionList({
-          ['Number']: number,
-        }),
-      ).join('\n'),
-    ),
-    '',
-  ].join('\n')
-  : null;
+export const formatUserChannels = ({ channels = {} }) => [
+  'Channels:',
+  ...(channelLines(channels).length > 0 ? channelLines(channels) : ['  None Set']),
+].join('\n');
 
-const userWhatsAppChannelLines = ({whatsapp}) => whatsapp
-  ? [
-    chalk.underline('WhatsApp'),
-    indentLines(
-      whatsapp.map(({number}) =>
-        descriptionList({
-          ['Number']: number,
-        }),
-      ).join('\n'),
-    ),
-    '',
-  ].join('\n')
-  : null;
-
-const userViberChannelLines = ({viber}) => viber
-  ? [
-    chalk.underline('Viber'),
-    indentLines(
-      viber.map(({number}) =>
-        descriptionList({
-          ['Number']: number,
-        }),
-      ).join('\n'),
-    ),
-    '',
-  ].join('\n')
-  : null;
-
-const userMessengerChannelLines = ({messenger}) => messenger
-  ? [
-    chalk.underline('Messenger'),
-    indentLines(
-      messenger.map(({id}) =>
-        descriptionList({
-          ['Id']: id,
-        }),
-      ).join('\n'),
-    ),
-    '',
-  ].join('\n')
-  : null;
-
-const userChannelLines = ({channels = {}}) => {
-  const userChannel = [
-    indentLines(userPSTNChannelLines(channels)),
-    indentLines(userSIPChannelLines(channels)),
-    indentLines(userWebsocketChannelLines(channels)),
-    indentLines(userSMSChannelLines(channels)),
-    indentLines(userMMSChannelLines(channels)),
-    indentLines(userWhatsAppChannelLines(channels)),
-    indentLines(userViberChannelLines(channels)),
-    indentLines(userMessengerChannelLines(channels)),
-  ].filter((line) => line);
-
-  console.log([
-    'Channels:',
-
-    ...(userChannel.length > 0 ? userChannel : ['  None Set']),
-  ].join('\n'));
-};
-
-const displayFullUser = (user) =>{
-  console.log(
-    descriptionList(fullUser(user)),
-  );
-
+export const displayFullUser = (user) => {
+  console.log(formatFullUser(user));
   console.log('');
-  userChannelLines(user);
+  console.log(formatUserChannels(user));
 };
 
 export { fullUser };
-export { displayFullUser };
-export { userSummary };
