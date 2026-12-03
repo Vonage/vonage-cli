@@ -5,6 +5,10 @@ import { descriptionList } from '../ux/descriptionList.js';
 import { table } from '../ux/table.js';
 import chalk from 'chalk';
 import { capabilityLabels, getAppCapabilities } from './capabilities.js';
+import YAML from 'yaml';
+import { Client } from '@vonage/server-client';
+import { interactiveListApplications } from './interactive.js';
+import { dumpEnabledDisabled, dumpBoolean, dumpValidInvalid } from '../ux/dumpYesNo.js';
 
 const capabilitiesSummary = ({ capabilities = {} }) => {
   const appCapabilities = getAppCapabilities({ capabilities });
@@ -14,11 +18,7 @@ const capabilitiesSummary = ({ capabilities = {} }) => {
     : 'None';
 };
 
-const listApplications = (apps) => {
-  if (apps.length > 0) {
-    console.log(table(apps.map((app) => buildApplicationSummary(app))));
-  }
-};
+const listApplications = (apps) => apps.length > 0 ? table(apps.map((app) => buildApplicationSummary(app))) : undefined;
 
 const buildApplicationSummary = (app) => ({
   'App ID': app.id,
@@ -28,14 +28,16 @@ const buildApplicationSummary = (app) => ({
 
 const displayApplication = (app) => {
   console.debug(`Displaying application ${dumpObject(app)}`);
-  console.log(descriptionList([
-    ['Name', app.name],
-    ['Application ID', app.id],
-    ['Improve AI', dumpOnOff(app.privacy?.improveAI)],
-    ['Private/Public Key', app.keys?.publicKey ? 'Set' : 'Not Set'],
-  ]));
-  console.log('');
-  displayCapabilities(app);
+  return [
+    descriptionList([
+      ['Name', app.name],
+      ['Application ID', app.id],
+      ['Improve AI', dumpOnOff(app.privacy?.improveAI)],
+      ['Private/Public Key', app.keys?.publicKey ? 'Set' : 'Not Set'],
+    ]),
+    '',
+    displayCapabilities(app),
+  ].filter((line) => line !== undefined);
 };
 
 const displayCapabilities = ({ capabilities }) => {
@@ -60,11 +62,10 @@ const displayCapabilities = ({ capabilities }) => {
     indentLines(displayVBCApplication(capabilities)),
   ].filter((line) => line);
 
-  console.log([
+  return [
     'Capabilities:',
-
     ...(capabilitiesList.length > 0 ? capabilitiesList : ['  None Enabled']),
-  ].join('\n'));
+  ].join('\n');
 };
 
 const dumpWebhook = ({ address, httpMethod } = {}) => address
@@ -267,12 +268,181 @@ const displayVoiceApplication = ({ voice }) => {
   ].join('\n');
 };
 
-export {
-  displayApplication,
-  displayCapabilities,
-  displayVoiceApplication,
-  displayRTCApplication,
-  displayMessagesApplication,
-  displayVerifyApplication,
-  listApplications,
-};
+
+const renderJSON = (value) => console.log(JSON.stringify(value, null, 2));
+const renderYAML = (value) => console.log(YAML.stringify(value));
+const structuredApplication = (application, includeUndefined = true) =>
+  Client.transformers.snakeCaseObjectKeys(application, includeUndefined, false);
+
+export class ApplicationCreateView {
+  constructor(result) {
+    this.result = result;
+  }
+
+  render() {
+    console.log('Application created');
+    displayApplication(this.result.application).forEach((line) => console.log(line));
+    if (this.result.dumpPrivateKey) {
+      console.log('');
+      console.log('Private key:');
+      console.log(this.result.application.keys.privateKey);
+    }
+  }
+
+  renderJSON() {
+    renderJSON(Client.transformers.snakeCaseObjectKeys(this.result.application, true));
+  }
+
+  renderYAML() {
+    renderYAML(Client.transformers.snakeCaseObjectKeys(this.result.application, true));
+  }
+}
+
+export class ApplicationInitView {
+  constructor(result) {
+    this.result = result;
+  }
+
+  render() {
+    process.stderr.write('\n');
+    console.log('Application created');
+    displayApplication(this.result.application).forEach((line) => console.log(line));
+  }
+
+  renderJSON() {
+    renderJSON(Client.transformers.snakeCaseObjectKeys(this.result.application, true));
+  }
+
+  renderYAML() {
+    renderYAML(Client.transformers.snakeCaseObjectKeys(this.result.application, true));
+  }
+}
+
+export class ApplicationDeleteView {
+  render() {}
+  renderJSON() {}
+  renderYAML() {}
+}
+
+export class ApplicationShowView {
+  constructor(result) {
+    this.application = result.application;
+  }
+
+  render() {
+    displayApplication(this.application).forEach((line) => console.log(line));
+  }
+
+  renderJSON() {
+    renderJSON(structuredApplication(this.application));
+  }
+
+  renderYAML() {
+    renderYAML(structuredApplication(this.application));
+  }
+}
+
+export class ApplicationUpdateView {
+  constructor(result) {
+    this.result = result;
+  }
+
+  render() {
+    if (!this.result.changed) {
+      console.log('No changes detected');
+    }
+    console.log('');
+    displayApplication(this.result.application).forEach((line) => console.log(line));
+  }
+
+  renderJSON() {
+    renderJSON(Client.transformers.snakeCaseObjectKeys(this.result.application, true));
+  }
+
+  renderYAML() {
+    renderYAML(Client.transformers.snakeCaseObjectKeys(this.result.application, true));
+  }
+}
+
+export class ApplicationListView {
+  constructor(result, argv) {
+    this.result = result;
+    this.argv = argv;
+  }
+
+  async render() {
+    if (this.result.failed) {
+      return;
+    }
+    if (this.result.apps.length === 0) {
+      console.debug(`Found ${this.result.apps.length} applications`);
+      console.log('No applications found');
+      return;
+    }
+    console.debug(`Found ${this.result.apps.length} applications`);
+    if (this.argv.interactive) {
+      await interactiveListApplications(this.result.apps, this.argv);
+      return;
+    }
+    console.log(listApplications(this.result.apps));
+  }
+
+  renderJSON() {
+    if (this.result.failed) {
+      return;
+    }
+    renderJSON(this.result.apps);
+  }
+
+  renderYAML() {
+    if (this.result.failed) {
+      return;
+    }
+    renderYAML(this.result.apps);
+  }
+}
+
+export class ApplicationValidateView {
+  constructor(result) {
+    this.result = result;
+  }
+
+  render() {
+    if (this.result.linkedNumberResults.length > 0) {
+      this.result.linkedNumberResults.forEach(({ number, valid }) => {
+        console.log(`Checking if application has number ${number}: ${dumpBoolean({
+          value: valid,
+          trueWord: 'Linked',
+          falseWord: 'Not linked',
+          includeText: true,
+        })}`);
+      });
+    }
+
+    console.log('');
+    if (this.result.privateKeyProvided) {
+      console.log(`Checking private and public key: ${dumpValidInvalid(this.result.correctPublicKey, true)}`);
+    }
+
+    this.result.capabilityResults.forEach(({ capability, valid }) => {
+      console.log(`Application has ${capabilityLabels[capability]} capability: ${dumpEnabledDisabled(valid, true)}`);
+    });
+
+    if (this.result.failure) {
+      console.error(this.result.failure.message);
+      return;
+    }
+
+    console.log('Application validation passed ✅');
+  }
+
+  renderJSON() {
+    renderJSON(this.result);
+  }
+
+  renderYAML() {
+    renderYAML(this.result);
+  }
+}
+
+export { displayApplication, listApplications };

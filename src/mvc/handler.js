@@ -25,7 +25,7 @@ export const withView = (controller) => async (argv = {}) => {
     }
 
     if (error.view) {
-      renderView(error.view, argv);
+      await renderView(error.view, argv);
     }
 
     if (error.message) {

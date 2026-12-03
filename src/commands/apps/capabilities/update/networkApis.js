@@ -1,8 +1,9 @@
-import { displayApplication } from '../../../../apps/display.js';
-import { makeSDKCall } from '../../../../utils/makeSDKCall.js';
-import { networkFlags, updateNetwork } from '../../../../apps/network.js';
+import { networkFlags } from '../../../../apps/network.js';
 import { dumpCommand } from '../../../../ux/dump.js';
 import { apiKey, apiSecret } from '../../../../credentialFlags.js';
+import { json, yaml } from '../../../../commonFlags.js';
+import { withView } from '../../../../mvc/handler.js';
+import { updateNetworkCapabilityController } from '../../../../apps/capabilities/controller.js';
 
 export const command = '<id> network_apis';
 
@@ -21,6 +22,8 @@ export const builder = (yargs) => yargs
     'api-key': apiKey,
     'api-secret': apiSecret,
     ...networkFlags,
+    'json': json,
+    'yaml': yaml,
   })
   .example(
     dumpCommand('vonage apps capabilities update <id> network_apis [--network-app-id <id>] [--network-redirect-url <url>]'),
@@ -28,24 +31,4 @@ export const builder = (yargs) => yargs
   );
 /* node:coverage enable */
 
-export const handler = async (argv) => {
-  const { SDK, id, which } = argv;
-  console.info(`Modifying ${which} capability on application: ${id}`);
-
-  const app = await makeSDKCall(
-    SDK.applications.getApplication.bind(SDK.applications),
-    'Fetching Application',
-    id,
-  );
-
-  console.debug(`Loaded application ${app.name} (${app.id})`);
-
-  updateNetwork(app, argv);
-
-  await makeSDKCall(
-    SDK.applications.updateApplication.bind(SDK.applications),
-    `Adding ${which} capability to application ${id}`,
-    app,
-  );
-  displayApplication(app);
-};
+export const handler = withView(updateNetworkCapabilityController);
