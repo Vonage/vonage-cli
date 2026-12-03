@@ -18,6 +18,9 @@ export const withView = (controller) => async (argv = {}) => {
     return renderView(view, argv);
   } catch (error) {
     if (!(error instanceof ExitException)) {
+      if (error.view) {
+        renderView(error.view, argv);
+      }
       throw error;
     }
 
