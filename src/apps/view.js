@@ -7,7 +7,7 @@ import chalk from 'chalk';
 import { capabilityLabels, getAppCapabilities } from './capabilities.js';
 import YAML from 'yaml';
 import { Client } from '@vonage/server-client';
-import { interactiveListApplications } from './interactive.js';
+import { interactiveListApplications } from './interactiveView.js';
 import { dumpEnabledDisabled, dumpBoolean, dumpValidInvalid } from '../ux/dumpYesNo.js';
 
 const capabilitiesSummary = ({ capabilities = {} }) => {

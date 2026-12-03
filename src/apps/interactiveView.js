@@ -1,9 +1,8 @@
 import chalk from 'chalk';
 import { inputFromTTY } from '../ux/input.js';
 import { select } from '../ux/select.js';
-import { confirm } from '../ux/confirm.js';
 import { clearScreen } from '../ux/clear.js';
-import { makeSDKCall } from '../utils/makeSDKCall.js';
+import { updateApplicationInteractive, deleteApplicationInteractive } from './interactiveModel.js';
 import { coerceKey } from '../utils/coerceKey.js';
 import {
   capabilities,
@@ -166,20 +165,6 @@ const editPublicKey = async (app) => {
   }
 };
 
-const updateApplication = async (SDK, original, app) => {
-  if (JSON.stringify(original) === JSON.stringify(app)) {
-    return app;
-  }
-
-  await makeSDKCall(
-    SDK.applications.updateApplication.bind(SDK.applications),
-    'Updating Application',
-    app,
-  );
-
-  return app;
-};
-
 const editApplication = async (SDK, application) => {
   const original = JSON.parse(JSON.stringify(application));
   const app = JSON.parse(JSON.stringify(application));
@@ -230,26 +215,11 @@ const editApplication = async (SDK, application) => {
         await editCapabilities(app);
         break;
       case 4:
-        return updateApplication(SDK, original, app);
+        return updateApplicationInteractive(SDK, original, app);
       case 5:
         return application;
     }
   }
-};
-
-const deleteApplication = async (SDK, app) => {
-  const confirmed = await confirm(`Delete application ${app.name} (${app.id})?`);
-  if (!confirmed) {
-    return false;
-  }
-
-  await makeSDKCall(
-    SDK.applications.deleteApplication.bind(SDK.applications),
-    'Deleting application',
-    app.id,
-  );
-
-  return true;
 };
 
 const actionMenu = async (SDK, app) => {
@@ -266,7 +236,7 @@ const actionMenu = async (SDK, app) => {
     }
 
     if (str === 'd') {
-      return { action: 'delete', deleted: await deleteApplication(SDK, app) };
+      return { action: 'delete', deleted: await deleteApplicationInteractive(SDK, app) };
     }
   }
 };
@@ -306,7 +276,7 @@ const interactiveListApplications = async (apps, { SDK } = {}) => {
     if (str === 'e' || str === 'd') {
       const result = str === 'e'
         ? { action: 'edit', app: await editApplication(SDK, apps[selectedIndex]) }
-        : { action: 'delete', deleted: await deleteApplication(SDK, apps[selectedIndex]) };
+        : { action: 'delete', deleted: await deleteApplicationInteractive(SDK, apps[selectedIndex]) };
 
       if (result.action === 'edit') {
         apps[selectedIndex] = result.app;
