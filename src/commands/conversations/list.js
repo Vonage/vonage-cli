@@ -1,10 +1,8 @@
-import { spinner } from '../../ux/spinner.js';
 import { appId, privateKey } from '../../credentialFlags.js';
-import { confirm } from '../../ux/confirm.js';
-import { conversationSummary } from '../../conversations/display.js';
-import { sdkError } from '../../utils/sdkError.js';
+import { json, yaml } from '../../commonFlags.js';
 import { dumpCommand } from '../../ux/dump.js';
-import { table } from '../../ux/table.js';
+import { withView } from '../../mvc/handler.js';
+import { listConversationsController } from '../../conversations/controller.js';
 
 export const command = 'list';
 
@@ -16,11 +14,13 @@ export const builder = (yargs) => yargs.options({
     describe: 'Number of conversations to return per page',
     default: 1,
   },
-  'cursor': {
+  cursor: {
     describe: 'Cursor for the next page',
   },
   'app-id': appId,
   'private-key': privateKey,
+  json,
+  yaml,
 })
   .example(
     dumpCommand('vonage conversations list [--page-size <count>]'),
@@ -28,57 +28,4 @@ export const builder = (yargs) => yargs.options({
   );
 /* node:coverage enable */
 
-export const handler = async (argv) => {
-  const { SDK, pageSize, cursor } = argv;
-  console.info('List conversations');
-  let pageCursor = cursor;
-  let okToPage = false;
-
-  do {
-    console.debug(`Fetching conversations with cursor: ${pageCursor}`);
-    const { stop, fail } = spinner({
-      message: !okToPage
-        ? 'Fetching conversations'
-        : 'Fetching more conversations',
-    });
-    let response;
-    try {
-      response = await SDK.conversations.getConversationPage({
-        pageSize: pageSize,
-        cursor: pageCursor,
-      });
-
-      stop();
-    } catch (error) {
-      fail();
-      sdkError(error);
-      return;
-    }
-
-    const { conversations } = response;
-    console.debug(`Fetched ${conversations.length} conversations`);
-
-    if (conversations.length < 1) {
-      console.log('No conversations found');
-      continue;
-    }
-
-    console.log('');
-    const output = await table(conversations.map(conversationSummary));
-    if (output !== undefined) {
-      console.log(output);
-    }
-
-    pageCursor = response.links?.next?.href
-      ? new URL(response.links.next.href).searchParams.get('cursor')
-      : null;
-
-    console.debug(`Next cursor: ${pageCursor}`);
-
-    if (pageCursor !== null) {
-      okToPage = await confirm('There are more conversations. Do you want to continue?');
-    }
-  } while (okToPage && pageCursor !== null);
-
-  console.log('Done Listing conversations');
-};
+export const handler = withView(listConversationsController);

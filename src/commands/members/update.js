@@ -1,14 +1,11 @@
-import YAML from 'yaml';
 import { appId, privateKey } from '../../credentialFlags.js';
 import { conversationIdFlag } from '../../conversations/conversationFlags.js';
 import { yaml, json, force } from '../../commonFlags.js';
-import { displayFullMember } from '../../members/display.js';
-import { Client } from '@vonage/server-client';
-import { makeSDKCall } from '../../utils/makeSDKCall.js';
 import { dumpCommand } from '../../ux/dump.js';
+import { withView } from '../../mvc/handler.js';
+import { updateMemberController } from '../../members/controller.js';
 
 export const command = 'update <conversation-id> <member-id>';
-
 export const desc = 'Update a member';
 
 /* node:coverage disable */
@@ -58,53 +55,4 @@ export const builder = (yargs) => yargs
   );
 /* node:coverage enable */
 
-export const handler = async (argv) => {
-  console.info('Update member');
-  const { SDK, conversationId, memberId } = argv;
-
-  await makeSDKCall(
-    SDK.conversations.getMember.bind(SDK.conversations),
-    'Fetching member',
-    conversationId,
-    memberId,
-  );
-
-  const updatedMember = await makeSDKCall(
-    SDK.conversations.updateMember.bind(SDK.conversations),
-    'Updating member',
-    conversationId,
-    memberId,
-    JSON.parse(JSON.stringify({
-      state: argv.state,
-      from: argv.from,
-      reason: {
-        code: argv.reasonCode,
-        text: argv.reasonText,
-      },
-    })),
-  );
-
-  console.debug('Updated member', updatedMember);
-
-  if (argv.json) {
-    console.log(JSON.stringify(
-      Client.transformers.snakeCaseObjectKeys(updatedMember, true),
-      null,
-      2,
-    ));
-    return;
-  }
-
-  if (argv.yaml) {
-    console.log(YAML.stringify(
-      Client.transformers.snakeCaseObjectKeys(updatedMember, true),
-      null,
-      2,
-    ));
-    return;
-  }
-
-  console.log('');
-  console.log('');
-  displayFullMember(updatedMember);
-};
+export const handler = withView(updateMemberController);

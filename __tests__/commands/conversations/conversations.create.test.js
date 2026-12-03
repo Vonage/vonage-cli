@@ -249,6 +249,7 @@ test('Command: vonage conversations create', { concurrency: 1 }, async (ctx) => 
         ...conversationEvents,
         'aduio:play',
       ],
+      exit: exitMock,
     });
 
     assert.strictEqual(conversationMock.mock.callCount(), 0);
