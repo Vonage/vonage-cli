@@ -6,7 +6,6 @@ import { makeSDKCall } from '../utils/makeSDKCall.js';
 import { sdkError } from '../utils/sdkError.js';
 import { coerceUrl } from '../utils/coerceUrl.js';
 import { coerceJSON } from '../utils/coerceJSON.js';
-import { conversationSummary } from './display.js';
 import { spinner } from '../ux/spinner.js';
 
 export const conversationEvents = Object.values(EventType);
@@ -267,7 +266,6 @@ export const listConversations = async (argv) => {
     console.debug(`Fetched ${conversations.length} conversations`);
     pages.push({
       conversations,
-      summaries: conversations.map(conversationSummary),
     });
 
     if (conversations.length < 1) {

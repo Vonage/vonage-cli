@@ -3,7 +3,6 @@ import { confirm } from '../ux/confirm.js';
 import { makeSDKCall } from '../utils/makeSDKCall.js';
 import { coerceUrl } from '../utils/coerceUrl.js';
 import { coerceJSON } from '../utils/coerceJSON.js';
-import { userSummary } from './display.js';
 
 export const userFlags = {
   name: {
@@ -232,7 +231,6 @@ export const listUsers = async (argv) => {
     const users = [...(response.embedded?.users || [])];
     pages.push({
       users,
-      summaries: users.map(userSummary),
     });
 
     pageCursor = response.links?.next?.href

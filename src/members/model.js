@@ -1,7 +1,6 @@
 import { confirm } from '../ux/confirm.js';
 import { dumpCommand } from '../ux/dump.js';
 import { makeSDKCall } from '../utils/makeSDKCall.js';
-import { memberSummary } from './display.js';
 
 const addChannelToMember = (member, argv) => {
   if (argv.channelToUser) return addUserChannel(member, argv);
@@ -152,7 +151,7 @@ export const listMembers = async (argv) => {
       };
     }
 
-    pages.push({ members: response.members, summaries: response.members.map(memberSummary) });
+    pages.push({ members: response.members });
     pageCursor = response.links?.next?.href
       ? new URL(response.links.next.href).searchParams.get('cursor')
       : null;

@@ -1,6 +1,40 @@
 import YAML from 'yaml';
-import { displayConversation } from './display.js';
 import { table } from '../ux/table.js';
+
+import { dumpYesNo } from '../ux/dumpYesNo.js';
+import { indentLines } from '../ux/indentLines.js';
+import { descriptionList } from '../ux/descriptionList.js';
+import { displayDate } from '../ux/locale.js';
+import chalk from 'chalk';
+
+const conversationSummary = ({ name, id, displayName, imageUrl } = {}) => Object.fromEntries([
+  ['Name', name],
+  ['Conversation ID', id],
+  ['Display Name', displayName],
+  ['Image URL', imageUrl],
+]);
+
+const formatConversation = (conversation) => [
+  descriptionList([
+    ...Object.entries(conversationSummary(conversation)),
+    ['State', conversation.state],
+    ['Time to Leave', conversation.properties?.ttl],
+    ['Created at', displayDate(conversation.timestamp?.created)],
+    ['Updated at', displayDate(conversation.timestamp?.updated)],
+    ['Destroyed at', displayDate(conversation.timestamp?.destroyed)],
+    ['Sequence', conversation.sequenceNumber],
+  ]),
+  '',
+  chalk.underline('Media State:'),
+  indentLines(descriptionList([
+    ['Earmuffed', dumpYesNo(conversation.mediaState?.earmuff)],
+    ['Muted', dumpYesNo(conversation.mediaState?.mute)],
+    ['Playing Stream', dumpYesNo(conversation.mediaState?.playStream)],
+    ['Recording', dumpYesNo(conversation.mediaState?.recording)],
+    ['Transcribing', dumpYesNo(conversation.mediaState?.transcribing)],
+    ['Text To Speech', dumpYesNo(conversation.mediaState?.tts)],
+  ])),
+];
 
 const renderJSON = (value) => console.log(JSON.stringify(value, null, 2));
 const renderYAML = (value) => console.log(YAML.stringify(value));
@@ -28,7 +62,7 @@ export class ConversationCreateView extends ConversationView {
     }
 
     console.log('');
-    displayConversation(this.result.conversation);
+    formatConversation(this.result.conversation).forEach((line) => console.log(line));
   }
 
   renderJSON() {
@@ -120,7 +154,7 @@ export class ConversationListView extends ConversationView {
       }
 
       console.log('');
-      const output = await table(page.summaries);
+      const output = await table(page.conversations.map(conversationSummary));
       if (output !== undefined) {
         console.log(output);
       }
