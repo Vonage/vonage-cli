@@ -1,3 +1,4 @@
+import { withView } from '../../../../mvc/handler.js';
 import { ViberImage } from '@vonage/messages';
 import { dumpCommand } from '../../../../ux/dump.js';
 import {
@@ -32,10 +33,10 @@ export const builder = (yargs) => yargs
   );
 /* node:coverage enable */
 
-export const handler = async (argv) => {
+export const handler = withView(async (argv) => {
   console.info(`Sending Viber image message to ${argv.to}`);
 
-  await sendMessage(
+  return await sendMessage(
     argv.SDK,
     new ViberImage({
       ...buildViberMessage(argv),
@@ -46,4 +47,4 @@ export const handler = async (argv) => {
       viberService: buildViberService(argv),
     }),
   );
-};
+});

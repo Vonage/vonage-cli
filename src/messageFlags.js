@@ -1,5 +1,3 @@
-import { makeSDKCall } from './utils/makeSDKCall.js';
-
 export const to = {
   describe: 'The recipient phone number',
   type: 'string',
@@ -37,17 +35,4 @@ export const ttl = {
   group: 'Message API',
 };
 
-export const sendMessage = async (SDK, message) => {
-  const result = await makeSDKCall(
-    SDK.messages.send.bind(SDK.messages),
-    `Sending ${message.channel}:${message.messageType} message to ${message.to}`,
-    message,
-  );
-
-  if (!result) {
-    return;
-  }
-
-  console.info('Message Sent');
-  console.log(result.messageUUID);
-};
+export { sendMessage } from './message/model.js';

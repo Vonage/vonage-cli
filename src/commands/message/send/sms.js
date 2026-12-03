@@ -1,3 +1,4 @@
+import { withView } from '../../../mvc/handler.js';
 import { SMS } from '@vonage/messages';
 import { apiKey, apiSecret, appId, privateKey } from '../../../credentialFlags.js';
 import { dumpCommand } from '../../../ux/dump.js';
@@ -58,7 +59,7 @@ export const builder = (yargs) => yargs
   );
 /* node:coverage enable */
 
-export const handler = async (argv) => {
+export const handler = withView(async (argv) => {
   const { SDK } = argv;
   console.info(`Sending SMS message to ${argv.to}`);
 
@@ -82,8 +83,8 @@ export const handler = async (argv) => {
       : {}),
   });
 
-  await sendMessage(
+  return await sendMessage(
     SDK,
     message,
   );
-};
+});
