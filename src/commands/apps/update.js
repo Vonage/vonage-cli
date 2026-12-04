@@ -1,6 +1,7 @@
 import { coerceKey } from '../../utils/coerceKey.js';
 import { apiKey, apiSecret } from '../../credentialFlags.js';
 import { dumpCommand } from '../../ux/dump.js';
+import { interactive, json, yaml } from '../../commonFlags.js';
 import { withView } from '../../mvc/handler.js';
 import { updateApplicationController } from '../../apps/controller.js';
 
@@ -34,6 +35,9 @@ export const builder = (yargs) => yargs
     },
     'api-key': apiKey,
     'api-secret': apiSecret,
+    'json': json,
+    'yaml': yaml,
+    'interactive': interactive,
   })
   .example(
     dumpCommand('vonage apps update <id> [--name <name>]'),

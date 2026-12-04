@@ -1,10 +1,10 @@
 import { apiKey, apiSecret } from '../../../credentialFlags.js';
-import { json, yaml } from '../../../commonFlags.js';
+import { interactive, json, yaml } from '../../../commonFlags.js';
 import { dumpCommand } from '../../../ux/dump.js';
 import { withView } from '../../../mvc/handler.js';
 import { linkNumberController } from '../../../apps/numbers/controller.js';
 
-export const command = 'link <id> <msisdn>';
+export const command = 'link <id> [msisdn]';
 
 export const desc = 'Link a number to an application';
 
@@ -28,6 +28,13 @@ export const builder = (yargs) => yargs
     'api-secret': apiSecret,
     'yaml': yaml,
     'json': json,
+    'interactive': interactive,
+  })
+  .check(({ interactive: isInteractive, msisdn }) => {
+    if (!isInteractive && msisdn === undefined) {
+      throw new Error('Missing required argument: msisdn');
+    }
+    return true;
   })
   .example(
     dumpCommand('vonage apps numbers link <id> <msisdn>'),

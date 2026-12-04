@@ -1,7 +1,7 @@
 import { networkFlags } from '../../../../apps/network.js';
 import { dumpCommand } from '../../../../ux/dump.js';
 import { apiKey, apiSecret } from '../../../../credentialFlags.js';
-import { json, yaml } from '../../../../commonFlags.js';
+import { interactive, json, yaml } from '../../../../commonFlags.js';
 import { withView } from '../../../../mvc/handler.js';
 import { updateNetworkCapabilityController } from '../../../../apps/capabilities/controller.js';
 
@@ -22,6 +22,7 @@ export const builder = (yargs) => yargs
     'api-key': apiKey,
     'api-secret': apiSecret,
     ...networkFlags,
+    'interactive': interactive,
     'json': json,
     'yaml': yaml,
   })

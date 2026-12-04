@@ -2,7 +2,7 @@ import chalk from 'chalk';
 import { dumpCommand } from '../../ux/dump.js';
 import { coerceKey } from '../../utils/coerceKey.js';
 import { apiKey, apiSecret } from '../../credentialFlags.js';
-import { json, yaml, force } from '../../commonFlags.js';
+import { json, yaml, force, interactive } from '../../commonFlags.js';
 import { withView } from '../../mvc/handler.js';
 import { createApplicationController } from '../../apps/controller.js';
 
@@ -41,6 +41,7 @@ export const builder = (yargs) => yargs
     'force': force,
     'json': json,
     'yaml': yaml,
+    'interactive': interactive,
   })
   .example(
     dumpCommand('vonage apps create <name>'),

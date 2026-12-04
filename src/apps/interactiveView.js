@@ -1,4 +1,6 @@
 import chalk from 'chalk';
+import YAML from 'yaml';
+import { Client } from '@vonage/server-client';
 import { inputFromTTY } from '../ux/input.js';
 import { select } from '../ux/select.js';
 import { clearScreen } from '../ux/clear.js';
@@ -9,6 +11,7 @@ import {
   capabilityLabels,
   getAppCapabilities,
 } from './capabilities.js';
+import { dumpEnabledDisabled, dumpValidInvalid } from '../ux/dumpYesNo.js';
 import { promptMessageCapabilities } from './prompts/capabilities/message.js';
 import { promptNetworkCapabilities } from './prompts/capabilities/network.js';
 import { promptRTCCapabilities } from './prompts/capabilities/rtc.js';
@@ -310,3 +313,149 @@ export {
   editApplication,
   editCapabilities,
 };
+
+const interactiveApplicationLines = (application) => [
+  `Name: ${application.name}`,
+  `Application ID: ${application.id}`,
+  `Improve AI: ${application.privacy?.improveAI ?? application.privacy?.improveAi ? 'On' : 'Off'}`,
+  `Private/Public Key: ${application.keys?.publicKey ? 'Set' : 'Not Set'}`,
+  `Capabilities: ${capabilitySummary(application)}`,
+];
+
+const renderInteractiveApplication = (application) => {
+  clearScreen();
+  process.stderr.write(`${chalk.bold('Application')}\n\n`);
+  process.stderr.write(`${interactiveApplicationLines(application).join('\n')}\n`);
+};
+
+const waitForInteractiveExit = async () => inputFromTTY({
+  echo: false,
+  onKeyPress: (key) => key.name === 'escape' || key.name === 'return'
+    ? { done: true }
+    : undefined,
+});
+
+const renderValidation = (result) => {
+  result.linkedNumberResults.forEach(({ number, valid }) => {
+    process.stderr.write(`Checking if application has number ${number}: ${valid ? 'Linked' : 'Not linked'}\n`);
+  });
+
+  if (result.privateKeyProvided) {
+    process.stderr.write(`Checking private and public key: ${dumpValidInvalid(result.correctPublicKey, true)}\n`);
+  }
+
+  result.capabilityResults.forEach(({ capability, valid }) => {
+    const label = capabilityLabels[capability] || capability;
+    process.stderr.write(`Application has ${label} capability: ${dumpEnabledDisabled(valid, true)}\n`);
+  });
+
+  if (result.failure) {
+    process.stderr.write(`${result.failure.message}\n`);
+  } else {
+    process.stderr.write('Application validation passed ✅\n');
+  }
+};
+
+const renderStructuredApplication = (application) =>
+  Client.transformers.snakeCaseObjectKeys(application, true);
+
+export class InteractiveApplicationCreateView {
+  constructor(result) {
+    this.result = result;
+  }
+
+  render() {
+    renderInteractiveApplication(this.result.application);
+    if (this.result.dumpPrivateKey) {
+      process.stderr.write(`\nPrivate key:\n${this.result.application.keys.privateKey}\n`);
+    }
+  }
+
+  renderJSON() {
+    console.log(JSON.stringify(renderStructuredApplication(this.result.application), null, 2));
+  }
+
+  renderYAML() {
+    console.log(YAML.stringify(renderStructuredApplication(this.result.application)));
+  }
+}
+
+export class InteractiveApplicationInitView extends InteractiveApplicationCreateView {}
+
+export class InteractiveApplicationShowView {
+  constructor(result) {
+    this.application = result.application;
+  }
+
+  async render() {
+    renderInteractiveApplication(this.application);
+    process.stderr.write('\nPress Esc or Enter to exit\n');
+    await waitForInteractiveExit();
+  }
+
+  renderJSON() {
+    console.log(JSON.stringify(renderStructuredApplication(this.application), null, 2));
+  }
+
+  renderYAML() {
+    console.log(YAML.stringify(renderStructuredApplication(this.application)));
+  }
+}
+
+export class InteractiveApplicationUpdateView {
+  constructor(result, argv) {
+    this.application = result.application;
+    this.argv = argv;
+  }
+
+  async render() {
+    const original = JSON.stringify(this.application);
+    const updated = await editApplication(this.argv.SDK, this.application);
+    if (JSON.stringify(updated) !== original) {
+      this.application = updated;
+      process.stderr.write('Application updated\n');
+    }
+  }
+
+  renderJSON() {
+    console.log(JSON.stringify(renderStructuredApplication(this.application), null, 2));
+  }
+
+  renderYAML() {
+    console.log(YAML.stringify(renderStructuredApplication(this.application)));
+  }
+}
+
+export class InteractiveApplicationDeleteView {
+  constructor(result, argv) {
+    this.application = result.application;
+    this.argv = argv;
+  }
+
+  async render() {
+    renderInteractiveApplication(this.application);
+    const deleted = await deleteApplicationInteractive(this.argv.SDK, this.application);
+    process.stderr.write(deleted ? 'Application deleted\n' : 'Application was not deleted\n');
+  }
+
+  renderJSON() {}
+  renderYAML() {}
+}
+
+export class InteractiveApplicationValidateView {
+  constructor(result) {
+    this.result = result;
+  }
+
+  render() {
+    renderValidation(this.result);
+  }
+
+  renderJSON() {
+    console.log(JSON.stringify(this.result, null, 2));
+  }
+
+  renderYAML() {
+    console.log(YAML.stringify(this.result));
+  }
+}

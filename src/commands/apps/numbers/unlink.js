@@ -1,10 +1,10 @@
 import { apiKey, apiSecret } from '../../../credentialFlags.js';
-import { json, yaml } from '../../../commonFlags.js';
+import { interactive, json, yaml } from '../../../commonFlags.js';
 import { dumpCommand } from '../../../ux/dump.js';
 import { withView } from '../../../mvc/handler.js';
 import { unlinkNumberController } from '../../../apps/numbers/controller.js';
 
-export const command = 'unlink <id> <msisdn>';
+export const command = 'unlink <id> [msisdn]';
 
 export const desc = 'Unlink a number from an application';
 
@@ -27,6 +27,13 @@ export const builder = (yargs) => yargs
     'api-secret': apiSecret,
     'yaml': yaml,
     'json': json,
+    'interactive': interactive,
+  })
+  .check(({ interactive: isInteractive, msisdn }) => {
+    if (!isInteractive && msisdn === undefined) {
+      throw new Error('Missing required argument: msisdn');
+    }
+    return true;
   })
   .example(
     dumpCommand('vonage apps numbers unlink <id> <msisdn>'),

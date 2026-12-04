@@ -1,5 +1,5 @@
 import { apiKey, apiSecret } from '../../../credentialFlags.js';
-import { yaml, json } from '../../../commonFlags.js';
+import { interactive, json, yaml } from '../../../commonFlags.js';
 import { dumpCommand } from '../../../ux/dump.js';
 import { withView } from '../../../mvc/handler.js';
 import { listNumbersController } from '../../../apps/numbers/controller.js';
@@ -21,6 +21,7 @@ export const builder = (yargs) => yargs
     'api-secret': apiSecret,
     'yaml': yaml,
     'json': json,
+    'interactive': interactive,
     'fail': {
       describe: 'Fail when there are numbers linked to the application but the application does not have messages or voice capabilities',
       type: 'boolean',

@@ -25,7 +25,7 @@ const updateRTC = (app, flags) => {
     newRTC.webhooks.eventUrl.httpMethod = flags.rtcEventMethod;
   }
 
-  if (flags.rtcSignedEvent) {
+  if (flags.rtcSignedEvent || (flags.interactive && flags.rtcSignedEvent !== undefined)) {
     newRTC.signedCallbacks = flags.rtcSignedEvent;
   }
 

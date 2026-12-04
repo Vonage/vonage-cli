@@ -1,5 +1,6 @@
 import { apiKey, apiSecret, privateKey } from '../../credentialFlags.js';
 import { dumpCommand } from '../../ux/dump.js';
+import { interactive, json, yaml } from '../../commonFlags.js';
 import { withView } from '../../mvc/handler.js';
 import { validateApplicationController } from '../../apps/controller.js';
 
@@ -77,6 +78,9 @@ export const builder = (yargs) => yargs
     },
     'api-key': apiKey,
     'api-secret': apiSecret,
+    json,
+    yaml,
+    interactive,
   })
   .epilogue([
     'The validate command checks an application for the following (at least one check must be provided:',

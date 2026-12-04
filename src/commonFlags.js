@@ -4,6 +4,14 @@ export const force = {
   type: 'boolean',
 };
 
+export const interactive = {
+  alias: 'i',
+  describe: 'Interactively browse and manage results',
+  type: 'boolean',
+  conflicts: ['json', 'yaml'],
+  group: 'UX',
+};
+
 export const yaml = {
   describe: 'Output as YAML',
   type: 'boolean',

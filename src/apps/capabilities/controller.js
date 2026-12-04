@@ -1,6 +1,8 @@
 import { ExitException } from '../../mvc/exitException.js';
 import { capabilityLabels } from '../capabilities.js';
 import { removeCapability } from './sharedModel.js';
+import { removeCapabilityInteractive } from './interactiveModel.js';
+import { CapabilityInteractiveView, CapabilityRemoveInteractiveView } from './interactiveView.js';
 import { CapabilityRemoveView } from './sharedView.js';
 import { update as updateMessages } from './messages/model.js';
 import { MessagesCapabilityView } from './messages/view.js';
@@ -41,6 +43,10 @@ export const updateCapabilityController = async (argv) => {
 
   logCapabilityUpdate(argv);
   const [model, View] = entry;
+  if (argv.interactive) {
+    return new CapabilityInteractiveView({}, argv, model);
+  }
+
   return new View(await model(argv));
 };
 
@@ -51,9 +57,12 @@ export const removeCapabilityController = async (argv) => {
   }
 
   console.info(`Removing ${argv.which} capability from application ${argv.id}`);
-  const result = await removeCapability({ ...argv, capabilityLabel: label });
+  const remove = argv.interactive ? removeCapabilityInteractive : removeCapability;
+  const result = await remove({ ...argv, capabilityLabel: label });
   result.capabilityLabel = label;
-  return new CapabilityRemoveView(result);
+  return argv.interactive
+    ? new CapabilityRemoveInteractiveView(result)
+    : new CapabilityRemoveView(result);
 };
 
 export const updateMessagesCapabilityController = (argv) => updateCapabilityController({ ...argv, which: 'messages' });

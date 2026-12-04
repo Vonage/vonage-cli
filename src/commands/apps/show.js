@@ -1,5 +1,5 @@
 import { apiKey, apiSecret } from '../../credentialFlags.js';
-import { json, yaml } from '../../commonFlags.js';
+import { json, yaml, interactive } from '../../commonFlags.js';
 import { dumpCommand } from '../../ux/dump.js';
 import { withView } from '../../mvc/handler.js';
 import { showApplicationController } from '../../apps/controller.js';
@@ -21,6 +21,7 @@ export const builder = (yargs) => yargs
     'api-secret': apiSecret,
     'yaml': yaml,
     'json': json,
+    'interactive': interactive,
   })
   .example(
     dumpCommand('vonage apps show <id>'),

@@ -1,4 +1,4 @@
-import { force } from '../../commonFlags.js';
+import { force, interactive, json, yaml } from '../../commonFlags.js';
 import { apiKey, apiSecret } from '../../credentialFlags.js';
 import { dumpCommand } from '../../ux/dump.js';
 import { withView } from '../../mvc/handler.js';
@@ -19,6 +19,9 @@ export const builder = (yargs) => yargs
     'api-key': apiKey,
     'api-secret': apiSecret,
     force: force,
+    json,
+    yaml,
+    interactive,
   })
   .example(
     dumpCommand('vonage apps delete <id>'),

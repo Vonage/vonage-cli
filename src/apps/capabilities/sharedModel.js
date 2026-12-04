@@ -14,14 +14,14 @@ const getApplication = (argv) => makeSDKCall(
   argv.id,
 );
 
-const updateCapability = async (argv, capability, update) => {
+const updateCapability = async (argv, capability, update, flags = argv) => {
   const application = await getApplication(argv);
 
   console.debug(`Loaded application ${application.name} (${application.id})`);
   if (capability === 'messages' && !application.capabilities) {
     application.capabilities = {};
   }
-  await update(application, argv);
+  await update(application, flags);
 
   await makeSDKCall(
     argv.SDK.applications.updateApplication.bind(argv.SDK.applications),

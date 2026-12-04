@@ -1,7 +1,7 @@
 import { verifyFlags } from '../../../../apps/verify.js';
 import { dumpCommand } from '../../../../ux/dump.js';
 import { apiKey, apiSecret } from '../../../../credentialFlags.js';
-import { json, yaml } from '../../../../commonFlags.js';
+import { interactive, json, yaml } from '../../../../commonFlags.js';
 import { withView } from '../../../../mvc/handler.js';
 import { updateVerifyCapabilityController } from '../../../../apps/capabilities/controller.js';
 
@@ -22,6 +22,7 @@ export const builder = (yargs) => yargs
     'api-key': apiKey,
     'api-secret': apiSecret,
     ...verifyFlags,
+    'interactive': interactive,
     'json': json,
     'yaml': yaml,
   })

@@ -1,7 +1,7 @@
 import { messageFlags } from '../../../../apps/message.js';
 import { dumpCommand } from '../../../../ux/dump.js';
 import { apiKey, apiSecret } from '../../../../credentialFlags.js';
-import { json, yaml } from '../../../../commonFlags.js';
+import { interactive, json, yaml } from '../../../../commonFlags.js';
 import { withView } from '../../../../mvc/handler.js';
 import { updateMessagesCapabilityController } from '../../../../apps/capabilities/controller.js';
 
@@ -22,6 +22,7 @@ export const builder = (yargs) => yargs
     'api-key': apiKey,
     'api-secret': apiSecret,
     ...messageFlags,
+    'interactive': interactive,
     'json': json,
     'yaml': yaml,
   })
