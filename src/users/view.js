@@ -4,7 +4,7 @@ import { redact } from '../ux/redact.js';
 import { indentLines } from '../ux/indentLines.js';
 import { descriptionList } from '../ux/descriptionList.js';
 
-export const userSummary = ({ name, id, displayName } = {}) => Object.fromEntries([
+const userSummary = ({ name, id, displayName } = {}) => Object.fromEntries([
   ['User ID', id],
   ['Name', name],
   ['Display Name', displayName],
@@ -110,12 +110,6 @@ export const formatUserChannels = ({ channels = {} }) => [
   'Channels:',
   ...(channelLines(channels).length > 0 ? channelLines(channels) : ['  None Set']),
 ].join('\n');
-
-export const displayFullUser = (user) => [
-  formatFullUser(user),
-  '',
-  formatUserChannels(user),
-];
 
 export { fullUser };
 
