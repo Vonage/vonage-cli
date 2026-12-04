@@ -42,7 +42,8 @@ test('Command: vonage users create', { concurrency: 1 }, async (ctx) => {
       },
     };
 
-    await handler({ SDK: sdkMock });
+    await handler({
+      exit: exitMock, SDK: sdkMock });
     assert.strictEqual(exitMock.mock.callCount(), 0);
 
     assert.deepStrictEqual(userMock.mock.calls[0].arguments, [{
@@ -71,6 +72,7 @@ test('Command: vonage users create', { concurrency: 1 }, async (ctx) => {
     };
 
     await handler({
+      exit: exitMock,
       SDK: sdkMock,
       name: user.name,
       displayName: user.displayName,
@@ -110,6 +112,7 @@ test('Command: vonage users create', { concurrency: 1 }, async (ctx) => {
     };
 
     await handler({
+      exit: exitMock,
       SDK: sdkMock,
       name: user.name,
       pstnNumber: user.channels.pstn.map((channel) => channel.number),
@@ -136,6 +139,7 @@ test('Command: vonage users create', { concurrency: 1 }, async (ctx) => {
     };
 
     await handler({
+      exit: exitMock,
       SDK: sdkMock,
       name: user.name,
       smsNumber: user.channels.sms.map((channel) => channel.number),
@@ -162,6 +166,7 @@ test('Command: vonage users create', { concurrency: 1 }, async (ctx) => {
     };
 
     await handler({
+      exit: exitMock,
       SDK: sdkMock,
       name: user.name,
       mmsNumber: user.channels.mms.map((channel) => channel.number),
@@ -188,6 +193,7 @@ test('Command: vonage users create', { concurrency: 1 }, async (ctx) => {
     };
 
     await handler({
+      exit: exitMock,
       SDK: sdkMock,
       name: user.name,
       viberNumber: user.channels.viber.map((channel) => channel.number),
@@ -214,6 +220,7 @@ test('Command: vonage users create', { concurrency: 1 }, async (ctx) => {
     };
 
     await handler({
+      exit: exitMock,
       SDK: sdkMock,
       name: user.name,
       sipUrl: user.channels.sip.map((channel) => channel.uri),
@@ -268,6 +275,7 @@ test('Command: vonage users create', { concurrency: 1 }, async (ctx) => {
     };
 
     await handler({
+      exit: exitMock,
       SDK: sdkMock,
       name: user.name,
       sipUrl: user.channels.sip.map((channel) => channel.uri),
@@ -297,6 +305,7 @@ test('Command: vonage users create', { concurrency: 1 }, async (ctx) => {
     };
 
     await handler({
+      exit: exitMock,
       SDK: sdkMock,
       name: user.name,
       sipUrl: user.channels.sip.map((channel) => channel.uri),
@@ -319,6 +328,7 @@ test('Command: vonage users create', { concurrency: 1 }, async (ctx) => {
     };
 
     await handler({
+      exit: exitMock,
       SDK: sdkMock,
       name: user.name,
       sipUrl: user.channels.sip.map((channel) => channel.uri),
@@ -341,6 +351,7 @@ test('Command: vonage users create', { concurrency: 1 }, async (ctx) => {
     };
 
     await handler({
+      exit: exitMock,
       SDK: sdkMock,
       name: user.name,
       sipUrl: user.channels.sip.map((channel) => channel.uri),
@@ -364,6 +375,7 @@ test('Command: vonage users create', { concurrency: 1 }, async (ctx) => {
     };
 
     await handler({
+      exit: exitMock,
       SDK: sdkMock,
       name: user.name,
       sipUrl: user.channels.sip.map((channel) => channel.uri),
@@ -387,6 +399,7 @@ test('Command: vonage users create', { concurrency: 1 }, async (ctx) => {
     };
 
     await handler({
+      exit: exitMock,
       SDK: sdkMock,
       name: user.name,
       websocketUrl: user.channels.websocket.map((channel) => channel.uri),
@@ -415,6 +428,7 @@ test('Command: vonage users create', { concurrency: 1 }, async (ctx) => {
     };
 
     await handler({
+      exit: exitMock,
       SDK: sdkMock,
       name: user.name,
       websocketUrl: user.channels.websocket.map((channel) => channel.uri),
@@ -447,6 +461,7 @@ test('Command: vonage users create', { concurrency: 1 }, async (ctx) => {
     };
 
     await handler({
+      exit: exitMock,
       SDK: sdkMock,
       name: user.name,
       websocketUrl: user.channels.websocket.map((channel) => channel.uri),
@@ -479,6 +494,7 @@ test('Command: vonage users create', { concurrency: 1 }, async (ctx) => {
     };
 
     await handler({
+      exit: exitMock,
       SDK: sdkMock,
       name: user.name,
       websocketUrl: user.channels.websocket.map((channel) => channel.uri),
@@ -501,6 +517,7 @@ test('Command: vonage users create', { concurrency: 1 }, async (ctx) => {
     };
 
     await handler({
+      exit: exitMock,
       SDK: sdkMock,
       name: user.name,
       websocketUrl: user.channels.websocket.map((channel) => channel.uri),
@@ -523,6 +540,7 @@ test('Command: vonage users create', { concurrency: 1 }, async (ctx) => {
     };
 
     await handler({
+      exit: exitMock,
       SDK: sdkMock,
       name: user.name,
       whatsAppNumber: user.channels.whatsapp.map((channel) => channel.number),
@@ -549,6 +567,7 @@ test('Command: vonage users create', { concurrency: 1 }, async (ctx) => {
     };
 
     await handler({
+      exit: exitMock,
       SDK: sdkMock,
       name: user.name,
       facebookMessengerId: user.channels.messenger.map((channel) => channel.id),

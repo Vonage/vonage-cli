@@ -19,7 +19,7 @@ import {
   addMessengerChannelToMember,
 } from '../../members.js';
 import { getTestConversationForAPI } from '../../conversations.js';
-import { stateLabels } from '../../../src/members/display.js';
+import { stateLabels } from '../../../src/members/labels.js';
 
 test('Command: vonage members create', { concurrency: 1 }, async (ctx) => {
   ctx.mock.module('../../../src/ux/confirm.js', { namedExports: { confirm } });

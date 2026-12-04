@@ -301,7 +301,7 @@ test('Command: vonage auth show and vonage auth', { concurrency: 1 }, async (ctx
 
   await ctx.test('should output JSON', async () => {
     const args = getTestMiddlewareArgs();
-    handler({
+    await handler({
       ...args,
       json: true,
     });
@@ -313,7 +313,7 @@ test('Command: vonage auth show and vonage auth', { concurrency: 1 }, async (ctx
 
   await ctx.test('should output YAML', async () => {
     const args = getTestMiddlewareArgs();
-    handler({
+    await handler({
       ...args,
       yaml: true,
     });

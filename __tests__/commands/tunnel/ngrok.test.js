@@ -185,6 +185,7 @@ test('Command: vonage tunnel ngrok', { concurrency: 1 }, async (ctx) => {
     makeSDKCallMock.mock.mockImplementation(() => Promise.resolve(makeSDKCallResponses.shift()));
 
     await handler({
+      exit: exitMock,
       id: app.id,
       SDK: getSDK(),
       authToken: 'cli-token',
@@ -228,6 +229,7 @@ test('Command: vonage tunnel ngrok', { concurrency: 1 }, async (ctx) => {
     confirmMock.mock.mockImplementation(() => Promise.resolve(false));
 
     await handler({
+      exit: exitMock,
       id: 'app-id',
       SDK: getSDK(),
     });
@@ -250,6 +252,7 @@ test('Command: vonage tunnel ngrok', { concurrency: 1 }, async (ctx) => {
     makeSDKCallMock.mock.mockImplementation(() => Promise.resolve(makeSDKCallResponses.shift()));
 
     await handler({
+      exit: exitMock,
       id: app.id,
       SDK: getSDK(),
       region: 'us',
@@ -275,6 +278,7 @@ test('Command: vonage tunnel ngrok', { concurrency: 1 }, async (ctx) => {
     makeSDKCallMock.mock.mockImplementation(() => Promise.resolve(makeSDKCallResponses.shift()));
 
     await handler({
+      exit: exitMock,
       id: app.id,
       SDK: getSDK(),
       region: 'us',
@@ -298,6 +302,7 @@ test('Command: vonage tunnel ngrok', { concurrency: 1 }, async (ctx) => {
     makeSDKCallMock.mock.mockImplementation(() => Promise.resolve(app));
 
     await handler({
+      exit: exitMock,
       id: app.id,
       SDK: getSDK(),
       region: 'us',
@@ -325,6 +330,7 @@ test('Command: vonage tunnel ngrok', { concurrency: 1 }, async (ctx) => {
     makeSDKCallMock.mock.mockImplementation(() => Promise.resolve(makeSDKCallResponses.shift()));
 
     await handler({
+      exit: exitMock,
       id: app.id,
       SDK: getSDK(),
       region: 'ap',
@@ -355,6 +361,7 @@ test('Command: vonage tunnel ngrok', { concurrency: 1 }, async (ctx) => {
     ngrokForwardMock.mock.mockImplementation(() => Promise.reject(error));
 
     await handler({
+      exit: exitMock,
       id: app.id,
       SDK: getSDK(),
       authToken: 'cli-token',
@@ -388,6 +395,7 @@ test('Command: vonage tunnel ngrok', { concurrency: 1 }, async (ctx) => {
     ngrokForwardMock.mock.mockImplementation(() => Promise.reject(error));
 
     await handler({
+      exit: exitMock,
       id: app.id,
       SDK: getSDK(),
       authToken: 'cli-token',
@@ -413,6 +421,7 @@ test('Command: vonage tunnel ngrok', { concurrency: 1 }, async (ctx) => {
     });
 
     await handler({
+      exit: exitMock,
       id: app.id,
       SDK: getSDK(),
       authToken: 'cli-token',
@@ -436,6 +445,7 @@ test('Command: vonage tunnel ngrok', { concurrency: 1 }, async (ctx) => {
     inputFromTTYMock.mock.mockImplementation(() => Promise.reject(ttyError));
 
     await handler({
+      exit: exitMock,
       id: app.id,
       SDK: getSDK(),
       authToken: 'cli-token',

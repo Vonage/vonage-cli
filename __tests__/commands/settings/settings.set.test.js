@@ -29,8 +29,8 @@ test('Command: vonage settings set', { concurrency: 1 }, async (ctx) => {
     setSetting.mock.resetCalls();
   });
 
-  await ctx.test('Will save a global setting', () => {
-    handler({
+  await ctx.test('Will save a global setting', async () => {
+    await handler({
       key: 'color',
       value: 'on',
     });

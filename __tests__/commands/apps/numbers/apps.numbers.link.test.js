@@ -61,6 +61,7 @@ test('Command: vonage apps numbers link', { concurrency: 1 }, async (ctx) => {
       id: app.id,
       msisdn: numberNine.msisdn,
       SDK: sdkMock,
+      exit: exitMock,
     });
 
     assert.deepStrictEqual(appMock.mock.calls[0].arguments, [app.id]);
@@ -252,6 +253,7 @@ test('Command: vonage apps numbers link', { concurrency: 1 }, async (ctx) => {
       id: app.id,
       msisdn: numberNine.msisdn,
       SDK: sdkMock,
+      exit: exitMock,
     });
 
     assert.deepStrictEqual(confirmMock.mock.calls[0].arguments, [`Number is already linked to application [${otherAppId}]. Do you want to continue?`]);
@@ -299,6 +301,7 @@ test('Command: vonage apps numbers link', { concurrency: 1 }, async (ctx) => {
       id: app.id,
       msisdn: numberNine.msisdn,
       SDK: sdkMock,
+      exit: exitMock,
     });
 
     assert.deepStrictEqual(appMock.mock.calls[0].arguments, [app.id]);
@@ -346,6 +349,7 @@ test('Command: vonage apps numbers link', { concurrency: 1 }, async (ctx) => {
       id: app.id,
       msisdn: numberNine.msisdn,
       SDK: sdkMock,
+      exit: exitMock,
     });
 
     assert.deepStrictEqual(appMock.mock.calls[0].arguments, [app.id]);
@@ -387,6 +391,7 @@ test('Command: vonage apps numbers link', { concurrency: 1 }, async (ctx) => {
       id: app.id,
       msisdn: numberNine.msisdn,
       SDK: sdkMock,
+      exit: exitMock,
     });
 
     assert.deepStrictEqual(appMock.mock.calls[0].arguments, [app.id]);
@@ -439,6 +444,7 @@ test('Command: vonage apps numbers link', { concurrency: 1 }, async (ctx) => {
       id: app.id,
       msisdn: 18334294643,
       SDK: sdkMock,
+      exit: exitMock,
     });
 
     assert.strictEqual(numbersMock.mock.callCount(), 2);
@@ -481,6 +487,7 @@ test('Command: vonage apps numbers link', { concurrency: 1 }, async (ctx) => {
       id: app.id,
       msisdn: numberNine.msisdn,
       SDK: sdkMock,
+      exit: exitMock,
     });
 
     assert.deepStrictEqual(exitMock.mock.calls[0].arguments, [99]);
@@ -520,6 +527,7 @@ test('Command: vonage apps numbers link', { concurrency: 1 }, async (ctx) => {
       id: app.id,
       msisdn: numberNine.msisdn,
       SDK: sdkMock,
+      exit: exitMock,
     });
 
     assert.deepStrictEqual(exitMock.mock.calls[0].arguments, [99]);
@@ -559,6 +567,7 @@ test('Command: vonage apps numbers link', { concurrency: 1 }, async (ctx) => {
       id: app.id,
       msisdn: numberNine.msisdn,
       SDK: sdkMock,
+      exit: exitMock,
     });
 
     assert.strictEqual(numbersCallCount, 2);

@@ -59,6 +59,7 @@ const vonageCLI = yargsInstance.fail((_, err) => {
   .middleware(setupLog)
   .middleware(setConfig)
   .middleware(checkForUpdate)
+  .middleware((argv) => ({ ...argv, yargs: yargsInstance }))
   .scriptName('vonage')
   .commandDir('../src/commands')
   .demandCommand()

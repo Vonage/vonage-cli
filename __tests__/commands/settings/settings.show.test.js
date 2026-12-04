@@ -26,8 +26,8 @@ test('Command: vonage settings show', { concurrency: 1 }, async (ctx) => {
     mockConsole();
   });
 
-  await ctx.test('Will show global settings', () => {
-    handler();
+  await ctx.test('Will show global settings', async () => {
+    await handler();
 
     assert.deepStrictEqual(
       console.log.mock.calls[0].arguments,

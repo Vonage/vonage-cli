@@ -1,8 +1,9 @@
-import { displayApplication } from '../../../../apps/display.js';
-import { makeSDKCall } from '../../../../utils/makeSDKCall.js';
-import { voiceFlags, updateVoice } from '../../../../apps/voice.js';
+import { voiceFlags } from '../../../../apps/voice.js';
 import { dumpCommand } from '../../../../ux/dump.js';
 import { apiKey, apiSecret } from '../../../../credentialFlags.js';
+import { interactive, json, yaml } from '../../../../commonFlags.js';
+import { withView } from '../../../../mvc/handler.js';
+import { updateVoiceCapabilityController } from '../../../../apps/capabilities/controller.js';
 
 export const command = '<id> voice';
 
@@ -21,6 +22,9 @@ export const builder = (yargs) => yargs
     'api-key': apiKey,
     'api-secret': apiSecret,
     ...voiceFlags,
+    'interactive': interactive,
+    'json': json,
+    'yaml': yaml,
   })
   .example(
     dumpCommand('vonage apps capabilities update <id> voice [--voice-event-url <url>]'),
@@ -28,24 +32,4 @@ export const builder = (yargs) => yargs
   );
 /* node:coverage enable */
 
-export const handler = async (argv) => {
-  const { SDK, id, which } = argv;
-  console.info(`Modifying ${which} capability on application: ${id}`);
-
-  const app = await makeSDKCall(
-    SDK.applications.getApplication.bind(SDK.applications),
-    'Fetching Application',
-    id,
-  );
-
-  console.debug(`Loaded application ${app.name} (${app.id})`);
-
-  await updateVoice(app, argv);
-
-  await makeSDKCall(
-    SDK.applications.updateApplication.bind(SDK.applications),
-    `Adding ${which} capability to application ${id}`,
-    app,
-  );
-  displayApplication(app);
-};
+export const handler = withView(updateVoiceCapabilityController);

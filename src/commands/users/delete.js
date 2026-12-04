@@ -1,7 +1,8 @@
 import { appId, privateKey } from '../../credentialFlags.js';
-import { makeSDKCall } from '../../utils/makeSDKCall.js';
-import { confirm } from '../../ux/confirm.js';
 import { dumpCommand } from '../../ux/dump.js';
+import { json, yaml } from '../../commonFlags.js';
+import { withView } from '../../mvc/handler.js';
+import { deleteUserController } from '../../users/controller.js';
 
 export const command = 'delete <id>';
 
@@ -9,14 +10,14 @@ export const desc = 'Delete a user';
 
 /* node:coverage disable */
 export const builder = (yargs) => yargs
-  .positional(
-    'id',
-    {
-      describe: 'The user ID',
-    })
+  .positional('id', {
+    describe: 'The user ID',
+  })
   .options({
     'app-id': appId,
     'private-key': privateKey,
+    json,
+    yaml,
   })
   .example(
     dumpCommand('vonage users delete <id>'),
@@ -24,28 +25,4 @@ export const builder = (yargs) => yargs
   );
 /* node:coverage enable */
 
-export const handler = async (argv) => {
-  const { SDK, id } = argv;
-  console.info('Deleting user');
-
-  const user = await makeSDKCall(
-    SDK.users.getUser.bind(SDK.users),
-    'Fetching User',
-    id,
-  );
-
-  const okToDelete = await confirm('Are you sure you want to delete this user?');
-
-  if (!okToDelete) {
-    console.log('User not deleted');
-    return;
-  }
-
-  await makeSDKCall(
-    SDK.users.deleteUser.bind(SDK.users),
-    'Deleting user',
-    user.id,
-  );
-  console.log('');
-  console.log('User deleted');
-};
+export const handler = withView(deleteUserController);

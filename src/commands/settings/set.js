@@ -1,5 +1,7 @@
-import { saveSettingsFile, setSetting } from '../../utils/settings.js';
 import { dumpCommand } from '../../ux/dump.js';
+import { json, yaml } from '../../commonFlags.js';
+import { withView } from '../../mvc/handler.js';
+import { setSettingsController } from '../../settings/setController.js';
 
 const settingKeys = [
   'color',
@@ -22,6 +24,7 @@ export const builder = (yargs) => yargs
     choices: ['on', 'off'],
     type: 'string',
   })
+  .options({ json, yaml })
   .example(
     dumpCommand('vonage settings set color off'),
     'Turn color output off by default',
@@ -31,11 +34,4 @@ export const builder = (yargs) => yargs
     'Keep redaction enabled by default',
   );
 
-export const handler = (argv) => {
-  console.info(`Updating global CLI setting ${argv.key}`);
-
-  setSetting(argv.key, argv.value === 'on');
-  saveSettingsFile();
-
-  console.log(`Saved ${argv.key}=${argv.value}`);
-};
+export const handler = withView(setSettingsController);

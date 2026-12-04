@@ -45,6 +45,7 @@ test('Command: vonage users update', { concurrency: 1 }, async (ctx) => {
     };
 
     await handler({
+      exit: exitMock,
       SDK: sdkMock,
       id: user.id,
     });
@@ -75,6 +76,7 @@ test('Command: vonage users update', { concurrency: 1 }, async (ctx) => {
     };
 
     await handler({
+      exit: exitMock,
       SDK: sdkMock,
       id: user.id,
       name: user.name,
@@ -125,6 +127,7 @@ test('Command: vonage users update', { concurrency: 1 }, async (ctx) => {
     };
 
     await handler({
+      exit: exitMock,
       SDK: sdkMock,
       id: user.id,
       customData,
@@ -156,6 +159,7 @@ test('Command: vonage users update', { concurrency: 1 }, async (ctx) => {
     };
 
     await handler({
+      exit: exitMock,
       SDK: sdkMock,
       id: user.id,
       name: user.name,
@@ -178,6 +182,7 @@ test('Command: vonage users update', { concurrency: 1 }, async (ctx) => {
     };
 
     await handler({
+      exit: exitMock,
       SDK: sdkMock,
       name: user.name,
       smsNumber: user.channels.sms.map((channel) => channel.number),
@@ -200,6 +205,7 @@ test('Command: vonage users update', { concurrency: 1 }, async (ctx) => {
     };
 
     await handler({
+      exit: exitMock,
       SDK: sdkMock,
       id: user.id,
       name: user.name,
@@ -222,6 +228,7 @@ test('Command: vonage users update', { concurrency: 1 }, async (ctx) => {
     };
 
     await handler({
+      exit: exitMock,
       SDK: sdkMock,
       id: user.id,
       name: user.name,
@@ -244,6 +251,7 @@ test('Command: vonage users update', { concurrency: 1 }, async (ctx) => {
     };
 
     await handler({
+      exit: exitMock,
       SDK: sdkMock,
       id: user.id,
       name: user.name,
@@ -268,6 +276,7 @@ test('Command: vonage users update', { concurrency: 1 }, async (ctx) => {
     };
 
     await handler({
+      exit: exitMock,
       SDK: sdkMock,
       id: user.id,
       name: user.name,
@@ -292,6 +301,7 @@ test('Command: vonage users update', { concurrency: 1 }, async (ctx) => {
     };
 
     await handler({
+      exit: exitMock,
       SDK: sdkMock,
       id: user.id,
       name: user.name,
@@ -316,6 +326,7 @@ test('Command: vonage users update', { concurrency: 1 }, async (ctx) => {
     };
 
     await handler({
+      exit: exitMock,
       SDK: sdkMock,
       id: user.id,
       name: user.name,
@@ -341,6 +352,7 @@ test('Command: vonage users update', { concurrency: 1 }, async (ctx) => {
     };
 
     await handler({
+      exit: exitMock,
       SDK: sdkMock,
       id: user.id,
       name: user.name,
@@ -367,6 +379,7 @@ test('Command: vonage users update', { concurrency: 1 }, async (ctx) => {
     };
 
     await handler({
+      exit: exitMock,
       SDK: sdkMock,
       id: user.id,
       name: user.name,
@@ -392,6 +405,7 @@ test('Command: vonage users update', { concurrency: 1 }, async (ctx) => {
     };
 
     await handler({
+      exit: exitMock,
       SDK: sdkMock,
       id: user.id,
       name: user.name,
@@ -425,6 +439,7 @@ test('Command: vonage users update', { concurrency: 1 }, async (ctx) => {
     };
 
     await handler({
+      exit: exitMock,
       SDK: sdkMock,
       id: user.id,
       name: user.name,
@@ -458,6 +473,7 @@ test('Command: vonage users update', { concurrency: 1 }, async (ctx) => {
     };
 
     await handler({
+      exit: exitMock,
       SDK: sdkMock,
       id: user.id,
       name: user.name,
@@ -483,6 +499,7 @@ test('Command: vonage users update', { concurrency: 1 }, async (ctx) => {
     };
 
     await handler({
+      exit: exitMock,
       SDK: sdkMock,
       id: user.id,
       name: user.name,
@@ -508,6 +525,7 @@ test('Command: vonage users update', { concurrency: 1 }, async (ctx) => {
     };
 
     await handler({
+      exit: exitMock,
       SDK: sdkMock,
       id: user.id,
       name: user.name,
@@ -531,6 +549,7 @@ test('Command: vonage users update', { concurrency: 1 }, async (ctx) => {
     };
 
     await handler({
+      exit: exitMock,
       SDK: sdkMock,
       id: user.id,
       name: user.name,

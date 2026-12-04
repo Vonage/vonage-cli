@@ -8,7 +8,7 @@ import { mock, test } from 'node:test';
 import assert from 'node:assert/strict';
 import { mockConsole } from '../../helpers.js';
 import { getTestMemberForAPI } from '../../members.js';
-import { stateLabels } from '../../../src/members/display.js';
+import { stateLabels } from '../../../src/members/labels.js';
 
 test('Command: vonage members list', { concurrency: 1 }, async (ctx) => {
   ctx.mock.module('../../../src/ux/confirm.js', { namedExports: { confirm } });

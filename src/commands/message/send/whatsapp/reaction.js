@@ -1,3 +1,4 @@
+import { withView } from '../../../../mvc/handler.js';
 import { WhatsAppReaction } from '@vonage/messages';
 import { dumpCommand } from '../../../../ux/dump.js';
 import { buildWhatsAppMessage, whatsappCommonOptions } from './common.js';
@@ -30,10 +31,10 @@ export const builder = (yargs) => yargs
   );
 /* node:coverage enable */
 
-export const handler = async (argv) => {
+export const handler = withView(async (argv) => {
   console.info(`Sending WhatsApp reaction message to ${argv.to}`);
 
-  await sendMessage(
+  return await sendMessage(
     argv.SDK,
     new WhatsAppReaction({
       ...buildWhatsAppMessage(argv),
@@ -43,4 +44,4 @@ export const handler = async (argv) => {
       },
     }),
   );
-};
+});

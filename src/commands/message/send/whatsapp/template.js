@@ -1,4 +1,5 @@
-import yargs from 'yargs';
+import { withView } from '../../../../mvc/handler.js';
+import { ExitException } from '../../../../mvc/exitException.js';
 import { WhatsAppTemplate } from '@vonage/messages';
 import { dumpCommand } from '../../../../ux/dump.js';
 import {
@@ -8,7 +9,7 @@ import {
 import { sendMessage } from '../../../../messageFlags.js';
 import { coerceJSON } from '../../../../utils/coerceJSON.js';
 
-const y = yargs();
+
 
 export const command = 'template';
 
@@ -43,16 +44,14 @@ export const builder = (yargs) => yargs
   );
 /* node:coverage enable */
 
-export const handler = async (argv) => {
+export const handler = withView(async (argv) => {
   console.info(`Sending WhatsApp template message to ${argv.to}`);
 
   if (!Array.isArray(argv.parameters)) {
-    console.error('parameters must be a JSON array');
-    y.exit(1);
-    return;
+    throw new ExitException('parameters must be a JSON array', 1, false);
   }
 
-  await sendMessage(
+  return await sendMessage(
     argv.SDK,
     new WhatsAppTemplate({
       ...buildWhatsAppMessage(argv),
@@ -66,4 +65,4 @@ export const handler = async (argv) => {
       },
     }),
   );
-};
+});

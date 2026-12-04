@@ -1,8 +1,10 @@
 import { createRequire } from 'module';
 const require = createRequire(import.meta.url);
-import { tokenGenerate } from '@vonage/jwt';
 import { dumpCommand } from '../../ux/dump.js';
 import { coerceJSON } from '../../utils/coerceJSON.js';
+import { json, yaml } from '../../commonFlags.js';
+import { withView } from '../../mvc/handler.js';
+import { createJWTController } from '../../jwt/controller.js';
 const schema = require('../../aclSchema.json');
 import { appId, privateKey } from '../../credentialFlags.js';
 
@@ -41,7 +43,11 @@ export const command = 'create';
 export const description = 'Create a JWT token for authentication';
 
 /* node:coverage disable */
-export const builder = (yargs) => yargs.options(jwtFlags)
+export const builder = (yargs) => yargs.options({
+  ...jwtFlags,
+  json,
+  yaml,
+})
   .example(
     dumpCommand('vonage jwt create'),
     'Create a token using the configured private key and application id',
@@ -63,26 +69,4 @@ export const builder = (yargs) => yargs.options(jwtFlags)
   ].join('\n'));
 /* node:coverage enable */
 
-export const handler = (argv) => {
-  console.info('Creating JWT token');
-
-  console.debug(`App ID: ${argv.appId}`);
-  console.debug(`Expiry: ${argv.exp}`);
-  console.debug(`TTL: ${argv.ttl}`);
-  console.debug(`Subject: ${argv.sub}`);
-  console.debug(`ACL: ${argv.acl}`);
-  console.debug(`Claims: ${argv.claim}`);
-
-  const token = tokenGenerate(
-    argv.appId,
-    argv.privateKey,
-    {
-      acl: argv.acl,
-      exp: argv.exp,
-      ttl: argv.ttl,
-      sub: argv.sub,
-    },
-  );
-
-  console.log(token);
-};
+export const handler = withView(createJWTController);

@@ -227,7 +227,7 @@ test('Command: vonage apps numbers list', { concurrency: 1 }, async (ctx) => {
       },
     };
 
-    await handler({ id: app.id, SDK: sdkMock, fail: true });
+    await handler({ id: app.id, SDK: sdkMock, fail: true, exit: exitMock });
 
     assert.deepStrictEqual(console.log.mock.calls[1 - 1].arguments, ['']);
     assert.deepStrictEqual(console.log.mock.calls[2 - 1].arguments, ['There is 1 number linked:']);

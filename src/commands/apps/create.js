@@ -1,13 +1,10 @@
-import { Client } from '@vonage/server-client';
 import chalk from 'chalk';
-import YAML from 'yaml';
-import { writeFile } from '../../utils/fs.js';
-import { makeSDKCall } from '../../utils/makeSDKCall.js';
-import { displayApplication } from '../../apps/display.js';
 import { dumpCommand } from '../../ux/dump.js';
 import { coerceKey } from '../../utils/coerceKey.js';
 import { apiKey, apiSecret } from '../../credentialFlags.js';
-import { json, yaml, force } from '../../commonFlags.js';
+import { json, yaml, force, interactive } from '../../commonFlags.js';
+import { withView } from '../../mvc/handler.js';
+import { createApplicationController } from '../../apps/controller.js';
 
 export const command = 'create <name>';
 
@@ -44,6 +41,7 @@ export const builder = (yargs) => yargs
     'force': force,
     'json': json,
     'yaml': yaml,
+    'interactive': interactive,
   })
   .example(
     dumpCommand('vonage apps create <name>'),
@@ -59,67 +57,4 @@ export const builder = (yargs) => yargs
   ].join('\n'));
 /* node:coverage enable */
 
-export const handler = async (argv) => {
-  console.info('Creating new application');
-  let dumpPrivateKey = false;
-  const { SDK } = argv;
-
-  const appData = {
-    name: argv.name,
-    privacy: {
-      improveAI: argv.improveAi,
-    },
-    keys: {
-      publicKey: argv.publicKeyFile,
-    },
-  };
-
-  const newApplication = await makeSDKCall(
-    SDK.applications.createApplication.bind(SDK.applications),
-    'Creating Application',
-    appData,
-  );
-
-  try {
-    if (argv.privateKeyFile) {
-      process.stderr.write('Saving private key ...');
-      await writeFile(argv.privateKeyFile, newApplication.keys.privateKey);
-      process.stderr.write('\rSaving private key ... Done!\n');
-    }
-  } catch (error) {
-    dumpPrivateKey = true;
-    console.debug(error.name);
-    switch (error.name) {
-      case 'UserDeclinedError':
-        process.stderr.write('\rSaving private key ... User declined\n');
-        break;
-      default:
-        process.stderr.write('\rSaving private key ... Failed\n');
-        console.error('Error saving private key:', error);
-    }
-  }
-
-  if (argv.json) {
-    console.log(JSON.stringify(
-      Client.transformers.snakeCaseObjectKeys(newApplication, true),
-      null,
-      2,
-    ));
-    return;
-  }
-
-  if (argv.yaml) {
-    console.log(YAML.stringify(
-      Client.transformers.snakeCaseObjectKeys(newApplication, true),
-    ));
-    return;
-  }
-
-  console.log('Application created');
-  displayApplication(newApplication);
-  if (dumpPrivateKey) {
-    console.log('');
-    console.log('Private key:');
-    console.log(newApplication.keys.privateKey);
-  }
-};
+export const handler = withView(createApplicationController);
