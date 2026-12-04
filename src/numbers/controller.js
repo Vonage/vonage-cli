@@ -1,5 +1,6 @@
 import { ExitException } from '../mvc/exitException.js';
 import { listNumbers, searchNumbers, buyNumber, cancelNumber, updateNumber } from './model.js';
+import { InteractiveNumbersView } from './interactiveView.js';
 import {
   NumbersListView,
   NumbersSearchView,
@@ -18,13 +19,19 @@ const throwFailure = (result, view) => {
 
 export const listNumbersController = async (argv) => {
   console.info('Listing owned numbers');
-  return new NumbersListView(await listNumbers(argv));
+  const result = await listNumbers(argv);
+  return argv.interactive
+    ? new InteractiveNumbersView(result, argv, 'owned')
+    : new NumbersListView(result);
 };
 
 export const searchNumbersController = async (argv) => {
   console.info('Search for numbers');
   console.debug(argv.features);
-  return new NumbersSearchView(await searchNumbers(argv));
+  const result = await searchNumbers(argv);
+  return argv.interactive
+    ? new InteractiveNumbersView(result, argv, 'search')
+    : new NumbersSearchView(result);
 };
 
 export const buyNumberController = async (argv) => {

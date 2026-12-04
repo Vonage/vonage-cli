@@ -1,8 +1,10 @@
-import { coerceNumber } from '../../utils/coerceNumber.js';
 import { apiKey, apiSecret } from '../../credentialFlags.js';
-import { yaml, json } from '../../commonFlags.js';
+import { coerceNumber } from '../../utils/coerceNumber.js';
+
 import { countryFlag } from '../../ux/locale.js';
+
 import { dumpCommand } from '../../ux/dump.js';
+import { yaml, json, interactive } from '../../commonFlags.js';
 import { searchPatterns } from '../../numbers/loadOwnedNumbersFromSDK.js';
 import { withView } from '../../mvc/handler.js';
 import { listNumbersController } from '../../numbers/controller.js';
@@ -31,6 +33,7 @@ const flags = {
   'api-secret': apiSecret,
   yaml,
   json,
+  interactive,
 };
 
 export { flags };

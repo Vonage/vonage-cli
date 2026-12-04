@@ -1,6 +1,9 @@
 import { dumpCommand } from '../../ux/dump.js';
+
 import { apiKey, apiSecret } from '../../credentialFlags.js';
-import { yaml, json } from '../../commonFlags.js';
+import { yaml, json, interactive } from '../../commonFlags.js';
+
+
 import { countryFlag } from '../../ux/locale.js';
 import { coerceNumber } from '../../utils/coerceNumber.js';
 import { featureFlag } from '../../numbers/features.js';
@@ -51,6 +54,7 @@ export const builder = (yargs) => yargs
     'api-secret': apiSecret,
     yaml,
     json,
+    interactive,
   })
   .example(
     dumpCommand('vonage numbers search <country> [--pattern <pattern>]'),
