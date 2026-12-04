@@ -4,7 +4,7 @@ import { coerceKey } from '../../utils/coerceKey.js';
 import { apiKey, apiSecret } from '../../credentialFlags.js';
 import { json, yaml, force, interactive } from '../../commonFlags.js';
 import { withView } from '../../mvc/handler.js';
-import { createApplicationController } from '../../apps/controller.js';
+import { createApplicationController } from '../../apps/applicationController.js';
 
 export const command = 'create <name>';
 

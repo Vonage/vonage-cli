@@ -2,7 +2,7 @@ import { conversationIdFlag } from '../../conversations/conversationFlags.js';
 import { appId, privateKey } from '../../credentialFlags.js';
 import { dumpCommand } from '../../ux/dump.js';
 import { withView } from '../../mvc/handler.js';
-import { listMembersController } from '../../members/controller.js';
+import { listMembersController } from '../../members/memberController.js';
 
 export const command = 'list <conversation-id>';
 export const desc = 'List members';

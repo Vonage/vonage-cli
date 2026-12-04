@@ -4,7 +4,7 @@ import { apiSecret, apiKey } from '../../credentialFlags.js';
 import { json as jsonFlag, yaml as yamlFlag } from '../../commonFlags.js';
 import { dumpCommand } from '../../ux/dump.js';
 import { withView } from '../../mvc/handler.js';
-import { listApplicationsController } from '../../apps/controller.js';
+import { listApplicationsController } from '../../apps/applicationController.js';
 
 const coerceCapability = (capability) => {
   let operation = 'eq';

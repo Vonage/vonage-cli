@@ -1,9 +1,9 @@
-import { listNumbers as listOwnedNumbers } from '../../numbers/model.js';
+import { listNumbers as listOwnedNumbers } from '../../numbers/numberModel.js';
 import {
   linkNumber,
   listNumbers as listApplicationNumbers,
   unlinkNumber,
-} from './model.js';
+} from './applicationNumberModel.js';
 
 export const loadOwnedNumbers = (argv) => listOwnedNumbers({
   ...argv,

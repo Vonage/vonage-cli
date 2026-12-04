@@ -3,7 +3,7 @@ import { apiKey, apiSecret } from '../../../credentialFlags.js';
 import { dumpCommand } from '../../../ux/dump.js';
 import { force, interactive, json, yaml } from '../../../commonFlags.js';
 import { withView } from '../../../mvc/handler.js';
-import { removeCapabilityController } from '../../../apps/capabilities/controller.js';
+import { removeCapabilityController } from '../../../apps/capabilityController.js';
 
 export const command = 'rm <id> <which>';
 

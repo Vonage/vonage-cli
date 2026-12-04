@@ -2,7 +2,7 @@ import { appId, privateKey } from '../../credentialFlags.js';
 import { yaml, json } from '../../commonFlags.js';
 import { dumpCommand } from '../../ux/dump.js';
 import { withView } from '../../mvc/handler.js';
-import { showUserController } from '../../users/controller.js';
+import { showUserController } from '../../users/userController.js';
 
 export const command = 'show <id>';
 

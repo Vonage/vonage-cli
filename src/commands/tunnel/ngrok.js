@@ -2,7 +2,7 @@ import { apiKey, apiSecret } from '../../credentialFlags.js';
 import { force } from '../../commonFlags.js';
 import { dumpCommand } from '../../ux/dump.js';
 import { withView } from '../../mvc/handler.js';
-import { tunnelController } from '../../tunnel/controller.js';
+import { tunnelController } from '../../tunnel/tunnelController.js';
 
 export const command = 'ngrok <id>';
 

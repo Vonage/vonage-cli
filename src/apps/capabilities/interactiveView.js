@@ -5,7 +5,7 @@ import { promptVerifyCapabilities } from '../prompts/capabilities/verify.js';
 import { promptVideoCapabilities } from '../prompts/capabilities/video.js';
 import { promptVoiceCapabilities } from '../prompts/capabilities/voice.js';
 import { updateCapabilityInteractive } from './interactiveModel.js';
-import { CapabilityRemoveView, CapabilityView } from './sharedView.js';
+import { CapabilityRemoveView, CapabilityView } from './capabilityView.js';
 
 const prompts = {
   messages: promptMessageCapabilities,

@@ -3,7 +3,7 @@ import { conversationIdFlag } from '../../conversations/conversationFlags.js';
 import { appId, privateKey } from '../../credentialFlags.js';
 import { yaml, json } from '../../commonFlags.js';
 import { withView } from '../../mvc/handler.js';
-import { createMemberController } from '../../members/controller.js';
+import { createMemberController } from '../../members/memberController.js';
 
 export const command = 'create <conversation-id>';
 

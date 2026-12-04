@@ -4,7 +4,7 @@ import { dumpCommand } from '../../ux/dump.js';
 import { apiKey, apiSecret } from '../../credentialFlags.js';
 import { yaml, json, force } from '../../commonFlags.js';
 import { withView } from '../../mvc/handler.js';
-import { buyNumberController } from '../../numbers/controller.js';
+import { buyNumberController } from '../../numbers/numberController.js';
 
 const flags = {
   'target-api-key': {

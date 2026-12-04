@@ -2,7 +2,7 @@ import { apiKey, apiSecret } from '../credentialFlags.js';
 import { json, yaml } from '../commonFlags.js';
 import { dumpCommand } from '../ux/dump.js';
 import { withView } from '../mvc/handler.js';
-import { balanceController } from '../balance/controller.js';
+import { balanceController } from '../balance/balanceController.js';
 
 export const command = 'balance';
 

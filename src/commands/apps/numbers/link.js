@@ -2,7 +2,7 @@ import { apiKey, apiSecret } from '../../../credentialFlags.js';
 import { interactive, json, yaml } from '../../../commonFlags.js';
 import { dumpCommand } from '../../../ux/dump.js';
 import { withView } from '../../../mvc/handler.js';
-import { linkNumberController } from '../../../apps/numbers/controller.js';
+import { linkNumberController } from '../../../apps/numbers/applicationNumberController.js';
 
 export const command = 'link <id> [msisdn]';
 

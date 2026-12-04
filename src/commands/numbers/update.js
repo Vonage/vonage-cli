@@ -5,7 +5,7 @@ import { apiKey, apiSecret } from '../../credentialFlags.js';
 import { force, json, yaml } from '../../commonFlags.js';
 import { countryFlag } from '../../ux/locale.js';
 import { withView } from '../../mvc/handler.js';
-import { updateNumberController } from '../../numbers/controller.js';
+import { updateNumberController } from '../../numbers/numberController.js';
 
 const flags = {
   'voice-callback-value': {

@@ -7,7 +7,7 @@ import { dumpCommand } from '../../ux/dump.js';
 import { yaml, json, interactive } from '../../commonFlags.js';
 import { searchPatterns } from '../../numbers/loadOwnedNumbersFromSDK.js';
 import { withView } from '../../mvc/handler.js';
-import { listNumbersController } from '../../numbers/controller.js';
+import { listNumbersController } from '../../numbers/numberController.js';
 
 const flags = {
   country: {

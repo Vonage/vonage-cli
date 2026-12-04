@@ -10,7 +10,7 @@ import { featureFlag } from '../../numbers/features.js';
 import { typeFlag } from '../../numbers/types.js';
 import { searchPatterns } from '../../numbers/loadOwnedNumbersFromSDK.js';
 import { withView } from '../../mvc/handler.js';
-import { searchNumbersController } from '../../numbers/controller.js';
+import { searchNumbersController } from '../../numbers/numberController.js';
 
 export const command = 'search <country>';
 

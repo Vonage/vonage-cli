@@ -1,7 +1,7 @@
 import { apiKey, apiSecret } from '../credentialFlags.js';
 import { json, yaml, force } from '../commonFlags.js';
 import { withView } from '../mvc/handler.js';
-import { mockController } from '../mock/controller.js';
+import { mockController } from '../mock/mockController.js';
 
 export const command = 'mock <api>';
 

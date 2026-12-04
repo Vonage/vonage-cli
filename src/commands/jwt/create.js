@@ -4,7 +4,7 @@ import { dumpCommand } from '../../ux/dump.js';
 import { coerceJSON } from '../../utils/coerceJSON.js';
 import { json, yaml } from '../../commonFlags.js';
 import { withView } from '../../mvc/handler.js';
-import { createJWTController } from '../../jwt/controller.js';
+import { createJWTController } from '../../jwt/jwtController.js';
 const schema = require('../../aclSchema.json');
 import { appId, privateKey } from '../../credentialFlags.js';
 

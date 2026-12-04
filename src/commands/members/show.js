@@ -3,7 +3,7 @@ import { conversationIdFlag } from '../../conversations/conversationFlags.js';
 import { json, yaml } from '../../commonFlags.js';
 import { dumpCommand } from '../../ux/dump.js';
 import { withView } from '../../mvc/handler.js';
-import { showMemberController } from '../../members/controller.js';
+import { showMemberController } from '../../members/memberController.js';
 
 export const command = 'show <conversation-id> <member-id>';
 export const desc = 'Show a member. "me" is not supported as the CLI will automatically generate the JWT token. ';

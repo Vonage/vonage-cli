@@ -2,7 +2,7 @@ import { apiKey, apiSecret } from '../../../credentialFlags.js';
 import { interactive, json, yaml } from '../../../commonFlags.js';
 import { dumpCommand } from '../../../ux/dump.js';
 import { withView } from '../../../mvc/handler.js';
-import { unlinkNumberController } from '../../../apps/numbers/controller.js';
+import { unlinkNumberController } from '../../../apps/numbers/applicationNumberController.js';
 
 export const command = 'unlink <id> [msisdn]';
 

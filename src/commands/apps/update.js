@@ -3,7 +3,7 @@ import { apiKey, apiSecret } from '../../credentialFlags.js';
 import { dumpCommand } from '../../ux/dump.js';
 import { interactive, json, yaml } from '../../commonFlags.js';
 import { withView } from '../../mvc/handler.js';
-import { updateApplicationController } from '../../apps/controller.js';
+import { updateApplicationController } from '../../apps/applicationController.js';
 
 export const command = 'update <id>';
 

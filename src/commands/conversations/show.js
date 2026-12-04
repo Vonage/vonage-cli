@@ -2,7 +2,7 @@ import { appId, privateKey } from '../../credentialFlags.js';
 import { json, yaml } from '../../commonFlags.js';
 import { dumpCommand } from '../../ux/dump.js';
 import { withView } from '../../mvc/handler.js';
-import { showConversationController } from '../../conversations/controller.js';
+import { showConversationController } from '../../conversations/conversationController.js';
 import { conversationIdFlag } from '../../conversations/conversationFlags.js';
 
 export const command = 'show <conversation-id>';

@@ -3,7 +3,7 @@ import { dumpCommand } from '../../../../ux/dump.js';
 import { apiKey, apiSecret } from '../../../../credentialFlags.js';
 import { interactive, json, yaml } from '../../../../commonFlags.js';
 import { withView } from '../../../../mvc/handler.js';
-import { updateVerifyCapabilityController } from '../../../../apps/capabilities/controller.js';
+import { updateVerifyCapabilityController } from '../../../../apps/capabilityController.js';
 
 export const command = '<id> verify';
 

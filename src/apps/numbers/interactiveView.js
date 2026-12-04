@@ -2,7 +2,7 @@ import chalk from 'chalk';
 import { clearScreen } from '../../ux/clear.js';
 import { inputFromTTY } from '../../ux/input.js';
 import { descriptionList } from '../../ux/descriptionList.js';
-import { formatFullNumber } from '../../numbers/view.js';
+import { formatFullNumber } from '../../numbers/numberView.js';
 import { ExitException } from '../../mvc/exitException.js';
 import {
   linkSelectedNumber,
@@ -14,7 +14,7 @@ import {
   AppNumberLinkView,
   AppNumberListView,
   AppNumberUnlinkView,
-} from './view.js';
+} from './applicationNumberView.js';
 
 const readKey = () => inputFromTTY({
   echo: false,

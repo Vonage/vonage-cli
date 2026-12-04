@@ -2,7 +2,7 @@ import { force, interactive, json, yaml } from '../../commonFlags.js';
 import { apiKey, apiSecret } from '../../credentialFlags.js';
 import { dumpCommand } from '../../ux/dump.js';
 import { withView } from '../../mvc/handler.js';
-import { deleteApplicationController } from '../../apps/controller.js';
+import { deleteApplicationController } from '../../apps/applicationController.js';
 
 export const command = 'delete <id>';
 

@@ -1,7 +1,7 @@
 import { dumpCommand } from '../../ux/dump.js';
 import { json, yaml } from '../../commonFlags.js';
 import { withView } from '../../mvc/handler.js';
-import { checkAuthController } from '../../auth/controller.js';
+import { checkAuthController } from '../../auth/authController.js';
 
 export const command = 'check';
 

@@ -2,18 +2,16 @@ import YAML from 'yaml';
 import chalk from 'chalk';
 import { clearScreen } from '../ux/clear.js';
 import { inputFromTTY } from '../ux/input.js';
+import { readInteractiveKey, moveSelection } from '../ux/interactiveNavigation.js';
 import { descriptionList } from '../ux/descriptionList.js';
-import { formatFullNumber } from './view.js';
+import { formatFullNumber } from './numberView.js';
 import {
   buyNumberInteractive,
   cancelNumberInteractive,
   updateNumberInteractive,
 } from './interactiveModel.js';
 
-const readKey = () => inputFromTTY({
-  echo: false,
-  onKeyPress: (key, str) => ({ key, str }),
-});
+const readKey = readInteractiveKey;
 
 const readText = (message, value) => inputFromTTY({
   message,
@@ -67,8 +65,8 @@ export class InteractiveNumbersView {
       const { key, str } = await readKey();
 
       if (key.name === 'escape') return;
-      if (key.name === 'up') selected = selected > 0 ? selected - 1 : numbers.length - 1;
-      if (key.name === 'down') selected = selected < numbers.length - 1 ? selected + 1 : 0;
+      if (key.name === 'up') selected = moveSelection(selected, numbers.length, 'up');
+      if (key.name === 'down') selected = moveSelection(selected, numbers.length, 'down');
       if (str === '+') expanded = selected;
       if (str === '-') expanded = expanded === selected ? undefined : expanded;
       if (key.name === 'return') expanded = expanded === selected ? undefined : selected;

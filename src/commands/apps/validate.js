@@ -2,7 +2,7 @@ import { apiKey, apiSecret, privateKey } from '../../credentialFlags.js';
 import { dumpCommand } from '../../ux/dump.js';
 import { interactive, json, yaml } from '../../commonFlags.js';
 import { withView } from '../../mvc/handler.js';
-import { validateApplicationController } from '../../apps/controller.js';
+import { validateApplicationController } from '../../apps/applicationController.js';
 
 const flagGroup = 'Application Validation';
 

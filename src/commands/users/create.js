@@ -2,14 +2,14 @@ import { appId, privateKey } from '../../credentialFlags.js';
 import { dumpCommand } from '../../ux/dump.js';
 import { json, yaml } from '../../commonFlags.js';
 import { withView } from '../../mvc/handler.js';
-import { createUserController } from '../../users/controller.js';
+import { createUserController } from '../../users/userController.js';
 import {
   userFlags,
   validateSip,
   normalizeSip,
   validateWss,
   normalizeWss,
-} from '../../users/model.js';
+} from '../../users/userModel.js';
 
 export { validateSip, normalizeSip, validateWss, normalizeWss, userFlags };
 

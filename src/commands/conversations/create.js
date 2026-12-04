@@ -2,8 +2,8 @@ import { appId, privateKey } from '../../credentialFlags.js';
 import { force, json, yaml } from '../../commonFlags.js';
 import { dumpCommand } from '../../ux/dump.js';
 import { withView } from '../../mvc/handler.js';
-import { createConversationController } from '../../conversations/controller.js';
-import { conversationFlags, validateEvents } from '../../conversations/model.js';
+import { createConversationController } from '../../conversations/conversationController.js';
+import { conversationFlags, validateEvents } from '../../conversations/conversationModel.js';
 
 export { validateEvents, conversationFlags };
 

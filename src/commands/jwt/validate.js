@@ -3,7 +3,7 @@ import { jwtFlags } from './create.js';
 import { appId, privateKey } from '../../credentialFlags.js';
 import { json, yaml } from '../../commonFlags.js';
 import { withView } from '../../mvc/handler.js';
-import { validateJWTController } from '../../jwt/controller.js';
+import { validateJWTController } from '../../jwt/jwtController.js';
 
 export const command = 'validate <token>';
 

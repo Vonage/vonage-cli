@@ -2,7 +2,7 @@ import { apiKey, apiSecret } from '../../credentialFlags.js';
 import { json, yaml, force, interactive } from '../../commonFlags.js';
 import { dumpCommand } from '../../ux/dump.js';
 import { withView } from '../../mvc/handler.js';
-import { initApplicationController } from '../../apps/controller.js';
+import { initApplicationController } from '../../apps/applicationController.js';
 
 export const command = 'init';
 

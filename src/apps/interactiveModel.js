@@ -7,7 +7,7 @@ import {
   getApplication,
   initApplication,
   validateApplication,
-} from './model.js';
+} from './applicationModel.js';
 
 export const updateApplicationInteractive = async (SDK, original, application) => {
   if (JSON.stringify(original) === JSON.stringify(application)) {

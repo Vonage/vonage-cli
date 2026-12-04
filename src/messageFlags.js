@@ -35,4 +35,4 @@ export const ttl = {
   group: 'Message API',
 };
 
-export { sendMessage } from './message/model.js';
+export { sendMessage } from './message/messageModel.js';

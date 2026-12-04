@@ -2,7 +2,7 @@ import { dumpCommand } from '../../ux/dump.js';
 import { json, yaml as yamlFlag } from '../../commonFlags.js';
 import { configLoadingHelp } from '../../middleware/config.js';
 import { withView } from '../../mvc/handler.js';
-import { showAuthController } from '../../auth/controller.js';
+import { showAuthController } from '../../auth/authController.js';
 
 const showFlags = {
   'show-all': {

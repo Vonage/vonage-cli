@@ -1,6 +1,6 @@
 import { dumpCommand } from '../../../ux/dump.js';
 import { withView } from '../../../mvc/handler.js';
-import { updateCapabilityController } from '../../../apps/capabilities/controller.js';
+import { updateCapabilityController } from '../../../apps/capabilityController.js';
 
 export const command = 'update <id> <which>';
 

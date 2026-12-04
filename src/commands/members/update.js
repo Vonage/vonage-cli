@@ -3,7 +3,7 @@ import { conversationIdFlag } from '../../conversations/conversationFlags.js';
 import { yaml, json, force } from '../../commonFlags.js';
 import { dumpCommand } from '../../ux/dump.js';
 import { withView } from '../../mvc/handler.js';
-import { updateMemberController } from '../../members/controller.js';
+import { updateMemberController } from '../../members/memberController.js';
 
 export const command = 'update <conversation-id> <member-id>';
 export const desc = 'Update a member';

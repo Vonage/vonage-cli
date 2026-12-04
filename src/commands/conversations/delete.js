@@ -2,7 +2,7 @@ import { appId, privateKey } from '../../credentialFlags.js';
 import { force, json, yaml } from '../../commonFlags.js';
 import { dumpCommand } from '../../ux/dump.js';
 import { withView } from '../../mvc/handler.js';
-import { deleteConversationController } from '../../conversations/controller.js';
+import { deleteConversationController } from '../../conversations/conversationController.js';
 
 export const command = 'delete <id>';
 
