@@ -1,7 +1,7 @@
 import { faker } from '@faker-js/faker';
 import { getTestConversationForAPI } from './conversations.js';
 import { getTestUserForAPI } from './users.js';
-import { stateLabels } from '../src/members/display.js';
+import { stateLabels } from '../src/members/labels.js';
 
 const fromChannels = [
   'app',

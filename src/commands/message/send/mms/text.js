@@ -1,3 +1,4 @@
+import { withView } from '../../../../mvc/handler.js';
 import { MMSText } from '@vonage/messages';
 import { dumpCommand } from '../../../../ux/dump.js';
 import { mmsCommonOptions } from './common.js';
@@ -24,10 +25,10 @@ export const builder = (yargs) => yargs
   );
 /* node:coverage enable */
 
-export const handler = async (argv) => {
+export const handler = withView(async (argv) => {
   console.info(`Sending MMS text message to ${argv.to}`);
 
-  await sendMessage(
+  return await sendMessage(
     argv.SDK,
     new MMSText({
       to: argv.to,
@@ -39,4 +40,4 @@ export const handler = async (argv) => {
       ttl: argv.ttl,
     }),
   );
-};
+});

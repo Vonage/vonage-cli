@@ -22,7 +22,7 @@ import {
   addViberChannelToMember,
   addMessengerChannelToMember,
 } from '../../members.js';
-import { stateLabels, memberChannelType } from '../../../src/members/display.js';
+import { stateLabels, memberChannelType } from '../../../src/members/labels.js';
 
 test('Command: vonage members show', { concurrency: 1 }, async (ctx) => {
   ctx.mock.module('yargs', { defaultExport: yargs });

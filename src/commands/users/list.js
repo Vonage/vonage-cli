@@ -1,10 +1,8 @@
 import { appId, privateKey } from '../../credentialFlags.js';
-import { confirm } from '../../ux/confirm.js';
-import { userSummary } from '../../users/display.js';
-import { makeSDKCall } from '../../utils/makeSDKCall.js';
 import { dumpCommand } from '../../ux/dump.js';
-import { Client } from '@vonage/server-client';
-import { table } from '../../ux/table.js';
+import { json, yaml } from '../../commonFlags.js';
+import { withView } from '../../mvc/handler.js';
+import { listUsersController } from '../../users/userController.js';
 
 export const command = 'list';
 
@@ -17,21 +15,23 @@ export const builder = (yargs) => yargs.options({
     default: 100,
     group: 'Paging',
   },
-  'cursor': {
+  cursor: {
     describe: 'Cursor for the next page',
     group: 'Paging',
   },
-  'sort': {
+  sort: {
     describe: 'Sort users by name in ascending or descending order',
     choices: ['ASC', 'DESC'],
     group: 'Paging',
   },
-  'name': {
+  name: {
     describe: 'Filter by user name',
     group: 'User',
   },
   'app-id': appId,
   'private-key': privateKey,
+  json,
+  yaml,
 })
   .epilogue([
     'Since there can be a larg nubmer of users, this command will prompt you to continue paging through the users.',
@@ -43,49 +43,4 @@ export const builder = (yargs) => yargs.options({
   );
 /* node:coverage enable */
 
-export const handler = async (argv) => {
-  const { SDK, pageSize, cursor } = argv;
-  console.info('List users');
-  let pageCursor = cursor;
-  let okToPage = false;
-
-  do {
-    console.debug(`Fetching ${pageSize} users with cursor: ${pageCursor}`);
-    const response = Client.transformers.snakeCaseObjectKeys(
-      await makeSDKCall(
-        SDK.users.getUserPage.bind(SDK.users),
-        !okToPage
-          ? 'Fetching users'
-          : 'Fetching more users',
-        {
-          pageSize: pageSize,
-          cursor: pageCursor,
-          name: argv.name,
-          sort: argv.sort,
-        },
-      ),
-      true,
-      true,
-    );
-
-    const usersToDisplay = [...(response.embedded?.users || [])].map(userSummary);
-
-    console.log('');
-    console.log(usersToDisplay.length === 0
-      ? 'No users found'
-      : await table(usersToDisplay)
-    );
-
-    pageCursor = response.links?.next?.href
-      ? new URL(response.links.next.href).searchParams.get('cursor')
-      : null;
-
-    console.debug(`Next cursor: ${pageCursor}`);
-
-    if (pageCursor !== null) {
-      okToPage = await confirm('There are more users. Do you want to continue?');
-    }
-  } while (okToPage && pageCursor !== null);
-
-  console.log('Done Listing users');
-};
+export const handler = withView(listUsersController);

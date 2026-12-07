@@ -163,6 +163,7 @@ test('Command: vonage conversations update', { concurrency: 1 }, async (ctx) => 
     await handler({
       SDK: sdkMock,
       callbackEventMask: ['foo:bar'],
+      exit: exitMock,
     });
 
     assert.strictEqual(updateConversationMock.mock.callCount(), 0);

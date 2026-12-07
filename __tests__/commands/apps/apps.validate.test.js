@@ -61,6 +61,7 @@ test('Command: vonage apps', { concurrency: 1 }, async (ctx) => {
     };
 
     await handler({
+      exit: exitMock,
       id: app.id,
       SDK: sdkMock,
     });
@@ -87,6 +88,7 @@ test('Command: vonage apps', { concurrency: 1 }, async (ctx) => {
     };
 
     await handler({
+      exit: exitMock,
       id: app.id,
       SDK: sdkMock,
       privateKeyFile: testPrivateKey,
@@ -114,6 +116,7 @@ test('Command: vonage apps', { concurrency: 1 }, async (ctx) => {
     };
 
     await handler({
+      exit: exitMock,
       id: app.id,
       SDK: sdkMock,
       privateKeyFile: faker.string.alpha(32),
@@ -139,6 +142,7 @@ test('Command: vonage apps', { concurrency: 1 }, async (ctx) => {
       };
 
       await handler({
+        exit: exitMock,
         id: app.id,
         SDK: sdkMock,
         [capability]: true,
@@ -165,6 +169,7 @@ test('Command: vonage apps', { concurrency: 1 }, async (ctx) => {
       };
 
       await handler({
+        exit: exitMock,
         id: app.id,
         SDK: sdkMock,
         [capability]: true,
@@ -191,6 +196,7 @@ test('Command: vonage apps', { concurrency: 1 }, async (ctx) => {
     };
 
     await handler({
+      exit: exitMock,
       id: app.id,
       SDK: sdkMock,
       linkedNumbers: [numberNine.msisdn],
@@ -218,6 +224,7 @@ test('Command: vonage apps', { concurrency: 1 }, async (ctx) => {
     };
 
     await handler({
+      exit: exitMock,
       id: app.id,
       SDK: sdkMock,
       linkedNumbers: [numberNine.msisdn],
@@ -246,6 +253,7 @@ test('Command: vonage apps', { concurrency: 1 }, async (ctx) => {
     };
 
     await handler({
+      exit: exitMock,
       id: app.id,
       SDK: sdkMock,
       linkedNumbers: [numberNine.msisdn, numberEight.msisdn],
@@ -274,6 +282,7 @@ test('Command: vonage apps', { concurrency: 1 }, async (ctx) => {
     };
 
     await handler({
+      exit: exitMock,
       id: app.id,
       SDK: sdkMock,
       linkedNumbers: [linkedNumber],
@@ -300,6 +309,7 @@ test('Command: vonage apps', { concurrency: 1 }, async (ctx) => {
     };
 
     await handler({
+      exit: exitMock,
       id: app.id,
       SDK: sdkMock,
       linkedNumbers: [numberNine.msisdn],
@@ -340,6 +350,7 @@ test('Command: vonage apps', { concurrency: 1 }, async (ctx) => {
     };
 
     await handler({
+      exit: exitMock,
       id: app.id,
       SDK: sdkMock,
       all: true,
@@ -375,6 +386,7 @@ test('Command: vonage apps', { concurrency: 1 }, async (ctx) => {
     };
 
     await handler({
+      exit: exitMock,
       id: app.id,
       SDK: sdkMock,
       all: true,

@@ -1,8 +1,9 @@
-import { displayApplication } from '../../../../apps/display.js';
-import { rtcFlags, updateRTC } from '../../../../apps/rtc.js';
-import { makeSDKCall } from '../../../../utils/makeSDKCall.js';
+import { rtcFlags } from '../../../../apps/rtc.js';
 import { dumpCommand } from '../../../../ux/dump.js';
 import { apiKey, apiSecret } from '../../../../credentialFlags.js';
+import { interactive, json, yaml } from '../../../../commonFlags.js';
+import { withView } from '../../../../mvc/handler.js';
+import { updateRTCCapabilityController } from '../../../../apps/capabilityController.js';
 
 export const command = '<id> rtc';
 
@@ -21,6 +22,9 @@ export const builder = (yargs) => yargs
     'api-key': apiKey,
     'api-secret': apiSecret,
     ...rtcFlags,
+    'interactive': interactive,
+    'json': json,
+    'yaml': yaml,
   })
   .example(
     dumpCommand('vonage apps capabilities update <id> rtc [--rtc-event-url <url>] [--rtc-event-method <method>]'),
@@ -28,24 +32,4 @@ export const builder = (yargs) => yargs
   );
 /* node:coverage enable */
 
-export const handler = async (argv) => {
-  const { SDK, id, which } = argv;
-  console.info(`Modifying ${which} capability on application: ${id}`);
-
-  const app = await makeSDKCall(
-    SDK.applications.getApplication.bind(SDK.applications),
-    'Fetching Application',
-    id,
-  );
-
-  console.debug(`Loaded application ${app.name} (${app.id})`);
-
-  updateRTC(app, argv);
-
-  await makeSDKCall(
-    SDK.applications.updateApplication.bind(SDK.applications),
-    `Adding ${which} capability to application ${id}`,
-    app,
-  );
-  displayApplication(app);
-};
+export const handler = withView(updateRTCCapabilityController);

@@ -1,3 +1,4 @@
+import { withView } from '../../../../mvc/handler.js';
 import { MMSFile } from '@vonage/messages';
 import { dumpCommand } from '../../../../ux/dump.js';
 import { captionOption, mediaUrlOption, mmsCommonOptions } from './common.js';
@@ -21,10 +22,10 @@ export const builder = (yargs) => yargs
   );
 /* node:coverage enable */
 
-export const handler = async (argv) => {
+export const handler = withView(async (argv) => {
   console.info(`Sending MMS file message to ${argv.to}`);
 
-  await sendMessage(
+  return await sendMessage(
     argv.SDK,
     new MMSFile({
       to: argv.to,
@@ -39,4 +40,4 @@ export const handler = async (argv) => {
       ttl: argv.ttl,
     }),
   );
-};
+});

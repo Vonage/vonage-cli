@@ -95,7 +95,10 @@ test('Command: vonage auth set', { concurrency: 1 }, async (ctx) => {
       },
     };
 
-    await set.handler(args);
+    await set.handler({
+      ...args,
+      exit: exitMock,
+    });
 
     assert.ok(createDirectoryMock.mock.calls.some(({ arguments: callArguments }) => isDeepStrictEqual(callArguments, [args.config.globalConfigPath])));;
     assert.ok(writeJSONFileMock.mock.calls.some(({ arguments: callArguments }) => isDeepStrictEqual(callArguments, [args.config.globalConfigFile,
@@ -124,7 +127,10 @@ test('Command: vonage auth set', { concurrency: 1 }, async (ctx) => {
       },
     };
 
-    await set.handler(args);
+    await set.handler({
+      ...args,
+      exit: exitMock,
+    });
 
     assert.ok(createDirectoryMock.mock.calls.some(({ arguments: callArguments }) => isDeepStrictEqual(callArguments, [args.config.globalConfigPath])));;
     assert.ok(writeJSONFileMock.mock.calls.some(({ arguments: callArguments }) => isDeepStrictEqual(callArguments, [args.config.globalConfigFile,
@@ -183,7 +189,10 @@ test('Command: vonage auth set', { concurrency: 1 }, async (ctx) => {
       },
     };
 
-    await set.handler(args);
+    await set.handler({
+      ...args,
+      exit: exitMock,
+    });
 
     assert.ok(writeJSONFileMock.mock.callCount() > 0);
     assert.strictEqual(exitMock.mock.callCount(), 0);
@@ -202,7 +211,10 @@ test('Command: vonage auth set', { concurrency: 1 }, async (ctx) => {
       },
     };
 
-    await set.handler(args);
+    await set.handler({
+      ...args,
+      exit: exitMock,
+    });
 
     assert.strictEqual(writeJSONFileMock.mock.callCount(), 0);
     assert.ok(exitMock.mock.calls.some(({ arguments: callArguments }) => isDeepStrictEqual(callArguments, [5])));;
@@ -224,7 +236,10 @@ test('Command: vonage auth set', { concurrency: 1 }, async (ctx) => {
       },
     };
 
-    await set.handler(args);
+    await set.handler({
+      ...args,
+      exit: exitMock,
+    });
 
     assert.strictEqual(writeJSONFileMock.mock.callCount(), 0);
     assert.ok(exitMock.mock.calls.some(({ arguments: callArguments }) => isDeepStrictEqual(callArguments, [5])));;
@@ -248,7 +263,10 @@ test('Command: vonage auth set', { concurrency: 1 }, async (ctx) => {
       },
     };
 
-    await set.handler(args);
+    await set.handler({
+      ...args,
+      exit: exitMock,
+    });
 
     assert.ok(createDirectoryMock.mock.calls.some(({ arguments: callArguments }) => isDeepStrictEqual(callArguments, [args.config.globalConfigPath])));;
     assert.strictEqual(writeJSONFileMock.mock.callCount(), 0);

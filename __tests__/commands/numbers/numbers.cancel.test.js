@@ -67,6 +67,7 @@ test('Command: vonage numbers cancel', { concurrency: 1 }, async (ctx) => {
     };
 
     await handler({
+      exit: exitMock,
       SDK: sdkMock,
       country: testNumber.country,
       msisdn: testNumber.msisdn,
@@ -112,6 +113,7 @@ test('Command: vonage numbers cancel', { concurrency: 1 }, async (ctx) => {
     };
 
     await handler({
+      exit: exitMock,
       SDK: sdkMock,
       country: testNumber.country,
       msisdn: testNumber.msisdn,
@@ -144,6 +146,7 @@ test('Command: vonage numbers cancel', { concurrency: 1 }, async (ctx) => {
     };
 
     await handler({
+      exit: exitMock,
       SDK: sdkMock,
       country: testNumber.country,
       msisdn: testNumber.msisdn,

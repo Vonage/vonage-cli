@@ -1,8 +1,8 @@
-import { confirm } from '../../ux/confirm.js';
 import { appId, privateKey } from '../../credentialFlags.js';
-import { force } from '../../commonFlags.js';
-import { makeSDKCall } from '../../utils/makeSDKCall.js';
+import { force, json, yaml } from '../../commonFlags.js';
 import { dumpCommand } from '../../ux/dump.js';
+import { withView } from '../../mvc/handler.js';
+import { deleteConversationController } from '../../conversations/conversationController.js';
 
 export const command = 'delete <id>';
 
@@ -16,9 +16,11 @@ export const builder = (yargs) => yargs
       describe: 'The conversation ID',
     })
   .options({
-    'force': force,
+    force,
     'app-id': appId,
     'private-key': privateKey,
+    json,
+    yaml,
   })
   .example(
     dumpCommand('vonage conversations delete <id>'),
@@ -26,29 +28,4 @@ export const builder = (yargs) => yargs
   );
 /* node:coverage enable */
 
-export const handler = async (argv) => {
-  const { SDK, id } = argv;
-  console.info('Deleting conversation');
-
-  const conversation = await makeSDKCall(
-    SDK.conversations.getConversation.bind(SDK.conversations),
-    'Fetching conversation',
-    id,
-  );
-  console.debug('Conversation to delete', conversation);
-
-  if (!await confirm('Are you sure you want to delete this conversation?')) {
-    console.log('Conversation not deleted');
-    return;
-  }
-
-
-  await makeSDKCall(
-    SDK.conversations.deleteConversation.bind(SDK.conversations),
-    'Deleting conversation',
-    conversation.id,
-  );
-
-  console.log('');
-  console.log('Conversation deleted');
-};
+export const handler = withView(deleteConversationController);

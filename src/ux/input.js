@@ -252,7 +252,11 @@ const inputFromTTY = (
     if (key.name === 'backspace' || key.name === 'delete') {
       keysPressed.length > 0 && keysPressed.pop();
       printMessageAndKeys();
-      onKeyPress(Object.freeze({ ...key }), str);
+      const keyResult = onKeyPress(Object.freeze({ ...key }), str);
+      if (keyResult !== undefined) {
+        onComplete(keyResult);
+        finish(null, keyResult);
+      }
       return;
     }
 
@@ -284,7 +288,13 @@ const inputFromTTY = (
       printMessageAndKeys();
     }
 
-    onKeyPress(Object.freeze({ ...key }), str);
+    const keyResult = onKeyPress(Object.freeze({ ...key }), str);
+
+    if (keyResult !== undefined) {
+      onComplete(keyResult);
+      finish(null, keyResult);
+      return;
+    }
 
     if (
       (key.name === 'return') ||

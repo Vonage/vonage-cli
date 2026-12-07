@@ -1,17 +1,12 @@
-import { validateApplicationKey } from '../../utils/validateSDKAuth.js';
-import { capabilities, capabilityLabels, getAppCapabilities } from '../../apps/capabilities.js';
-import { dumpEnabledDisabled, dumpBoolean, dumpValidInvalid } from '../../ux/dumpYesNo.js';
-import { loadOwnedNumbersFromSDK } from '../../numbers/loadOwnedNumbersFromSDK.js';
-import { makeSDKCall } from '../../utils/makeSDKCall.js';
 import { apiKey, apiSecret, privateKey } from '../../credentialFlags.js';
-import yargs from 'yargs';
 import { dumpCommand } from '../../ux/dump.js';
+import { interactive, json, yaml } from '../../commonFlags.js';
+import { withView } from '../../mvc/handler.js';
+import { validateApplicationController } from '../../apps/applicationController.js';
 
-const y = yargs();
 const flagGroup = 'Application Validation';
 
 export const description = 'Validate an application';
-
 export const command = 'validate <id>';
 
 /* node:coverage disable */
@@ -83,6 +78,9 @@ export const builder = (yargs) => yargs
     },
     'api-key': apiKey,
     'api-secret': apiSecret,
+    json,
+    yaml,
+    interactive,
   })
   .epilogue([
     'The validate command checks an application for the following (at least one check must be provided:',
@@ -110,111 +108,4 @@ export const builder = (yargs) => yargs
   );
 /* node:coverage enable */
 
-const appHasCapability = (capability, app) => getAppCapabilities(app).includes(capability);
-
-const checkCapability = (capability, app) => {
-  const checkCapability = capability === 'network_apis' ? 'network' : capability;
-  console.debug(`Checking capability ${checkCapability}`);
-
-  const hasCapability = appHasCapability(checkCapability, app);
-  console.log(
-    `Application has ${capabilityLabels[capability]} capability: ${dumpEnabledDisabled(hasCapability, true)}`,
-  );
-
-  return hasCapability;
-};
-
-const dumpConfig = {
-  trueWord: 'Linked',
-  falseWord: 'Not linked',
-  includeText: true,
-};
-
-export const handler = async (argv) => {
-  const { id, SDK, linkedNumbers } = argv;
-  console.info(`Validating application ${id}`);
-
-  const application = await makeSDKCall(
-    SDK.applications.getApplication.bind(SDK.applications),
-    'Fetching Application',
-    id,
-  );
-
-  console.debug(`Application ${application.name} loaded`);
-  let allCapabilitiesValid = true;
-  let numbersOk = true;
-
-  const { numbers } = await loadOwnedNumbersFromSDK(
-    SDK,
-    {
-      appId: application.id,
-      message: `Fetching numbers linked to application: ${application.name}`,
-      all: true,
-    },
-  );
-
-  const appNumbers = numbers?.map(({ msisdn }) => msisdn);
-  if (linkedNumbers) {
-    console.info('Fetching numbers linked to application');
-
-    console.debug('Application numbers', appNumbers);
-    numbersOk = linkedNumbers.every((number) => {
-      const numberIncluded = appNumbers.includes(number);
-      console.log(`Checking if application has number ${number}: ${dumpBoolean({ value: numberIncluded, ...dumpConfig })}`);
-      return numberIncluded;
-    });
-  }
-
-  console.log('');
-  let correctPublicKey = true;
-
-  if (argv.privateKeyFile) {
-    console.info('Validating public key');
-    correctPublicKey = validateApplicationKey(application, argv.privateKeyFile);
-    console.log(`Checking private and public key: ${dumpValidInvalid(correctPublicKey, true)}`);
-  };
-
-  const appCapabilities = getAppCapabilities(application);
-
-  console.debug('Application capabilities', appCapabilities);
-
-  const capabilitiesToValidate = capabilities.filter((capability) => argv.all
-    || argv[capability]
-    || (capability === 'network_apis' && argv['network']),
-  );
-
-  console.debug(`Validating capabilities [${capabilitiesToValidate}]`);
-
-  for (const capability of capabilitiesToValidate) {
-    allCapabilitiesValid = checkCapability(capability, application) && allCapabilitiesValid;
-  }
-
-  if (!correctPublicKey) {
-    console.error('Application has incorrect public key');
-    y.exit(10);
-    return;
-  }
-
-  if (!allCapabilitiesValid) {
-    console.error('Application is missing capabilities');
-    y.exit(5);
-    return;
-  }
-
-  if (!numbersOk) {
-    console.error('Application is missing linked numbers');
-    y.exit(2);
-    return;
-  }
-
-  if (argv.linkedNumbers
-    && !(appHasCapability('messages', application)
-      || appHasCapability('voice', application))
-  ) {
-    console.error('Application has numbers linked but is missing messages or voice capabilities');
-    y.exit(15);
-    return;
-  }
-
-  console.log('Application validation passed ✅');
-};
+export const handler = withView(validateApplicationController);

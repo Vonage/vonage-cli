@@ -79,6 +79,7 @@ test('Command: numbers buy', { concurrency: 1 }, async (ctx) => {
     confirm.mock.mockImplementationOnce(() => Promise.resolve(true));
 
     await handler({
+      exit: exitMock,
       country: country,
       msisdn: testNumber.msisdn,
       SDK: sdkMock,
@@ -148,6 +149,7 @@ test('Command: numbers buy', { concurrency: 1 }, async (ctx) => {
     confirm.mock.mockImplementationOnce(() => Promise.resolve(true));
 
     await handler({
+      exit: exitMock,
       country: country,
       msisdn: testNumber.msisdn,
       SDK: sdkMock,
@@ -198,6 +200,7 @@ test('Command: numbers buy', { concurrency: 1 }, async (ctx) => {
     confirm.mock.mockImplementationOnce(() => Promise.resolve(true));
 
     await handler({
+      exit: exitMock,
       country: country,
       msisdn: testNumber.msisdn,
       SDK: sdkMock,
@@ -245,6 +248,7 @@ test('Command: numbers buy', { concurrency: 1 }, async (ctx) => {
     confirm.mock.mockImplementationOnce(() => Promise.resolve(false));
 
     await handler({
+      exit: exitMock,
       country: country,
       msisdn: testNumber.msisdn,
       SDK: sdkMock,
@@ -286,6 +290,7 @@ test('Command: numbers buy', { concurrency: 1 }, async (ctx) => {
     confirm.mock.mockImplementationOnce(() => Promise.resolve(true));
 
     await handler({
+      exit: exitMock,
       country: country,
       msisdn: testNumber.msisdn,
       SDK: sdkMock,
@@ -325,6 +330,7 @@ test('Command: numbers buy', { concurrency: 1 }, async (ctx) => {
     confirm.mock.mockImplementationOnce(() => Promise.resolve(false));
 
     await handler({
+      exit: exitMock,
       country: country,
       msisdn: testNumber.msisdn,
       SDK: sdkMock,

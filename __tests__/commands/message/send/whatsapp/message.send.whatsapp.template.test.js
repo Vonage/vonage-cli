@@ -74,6 +74,7 @@ test('Command: vonage message send whatsapp template', { concurrency: 1 }, async
       locale: 'en',
       name: faker.lorem.slug(),
       parameters: { [faker.word.words(1)]: faker.word.words(1) },
+      exit: exitMock,
       clientRef: faker.string.alphanumeric(10),
       webhookUrl: faker.internet.url(),
       webhookVersion: 'v1',

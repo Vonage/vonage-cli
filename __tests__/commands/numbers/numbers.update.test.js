@@ -75,6 +75,7 @@ test('Command: numbers update', { concurrency: 1 }, async (ctx) => {
     const voiceStatusCallbackUrl = faker.internet.url();
 
     await handler({
+      exit: exitMock,
       country: country,
       msisdn: testNumber.msisdn,
       SDK: sdkMock,
@@ -138,6 +139,7 @@ test('Command: numbers update', { concurrency: 1 }, async (ctx) => {
     const voiceStatusCallbackUrl = faker.internet.url();
 
     await handler({
+      exit: exitMock,
       country: country,
       msisdn: testNumber.msisdn,
       SDK: sdkMock,
@@ -183,6 +185,7 @@ test('Command: numbers update', { concurrency: 1 }, async (ctx) => {
     const voiceStatusCallbackUrl = faker.internet.url();
 
     await handler({
+      exit: exitMock,
       country: country,
       msisdn: testNumber.msisdn,
       SDK: sdkMock,
