@@ -48,7 +48,8 @@ export const handler = async (argv) => {
   const { SDK, id } = argv;
 
   const app = await makeSDKCall(
-    SDK.applications.getApplication.bind(SDK.applications),
+    SDK.applications,
+    'getApplication',
     'Fetching Application',
     id,
   );
@@ -82,7 +83,8 @@ export const handler = async (argv) => {
   if (changed) {
     console.debug('Changes detected applying updates');
     await makeSDKCall(
-      SDK.applications.updateApplication.bind(SDK.applications),
+      SDK.applications,
+      'updateApplication',
       'Updating Application',
       app,
     );

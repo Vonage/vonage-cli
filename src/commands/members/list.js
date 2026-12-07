@@ -47,7 +47,8 @@ export const handler = async (argv) => {
   do {
     console.debug(`Fetching members for conversation ${conversationId} with cursor: ${pageCursor}`);
     const response = await makeSDKCall(
-      SDK.conversations.getMemberPage.bind(SDK.conversations),
+      SDK.conversations,
+      'getMemberPage',
       !okToPage
         ? 'Fetching members'
         : 'Fetching more members',

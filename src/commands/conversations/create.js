@@ -163,7 +163,8 @@ export const handler = async (argv) => {
 
   console.debug('Creating conversation', conversation);
   const createdConversation = await makeSDKCall(
-    SDK.conversations.createConversation.bind(SDK.conversations),
+    SDK.conversations,
+    'createConversation',
     'Creating conversation',
     conversation,
   );

@@ -44,7 +44,8 @@ export const handler = async (argv) => {
   console.info(`Listing numbers linked to application ${id}`);
 
   const application = await makeSDKCall(
-    SDK.applications.getApplication.bind(SDK.applications),
+    SDK.applications,
+    'getApplication',
     'Fetching Application',
     id,
   );

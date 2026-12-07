@@ -68,6 +68,12 @@ export const desc = 'List applications';
 export const builder = (yargs) => yargs.options({
   'api-key': apiKey,
   'api-secret': apiSecret,
+  interactive: {
+    describe: 'Interactive mode',
+    type: 'boolean',
+    default: false,
+    group: 'UX',
+  },
   ...flags,
 })
   .example(
@@ -79,7 +85,7 @@ export const builder = (yargs) => yargs.options({
     'List applications that match a name',
   )
   .example(
-    dumpCommand('vonage apps list [--capability <capability>+<capability>]'),
+    dumpCommand('vonage apps list [--capability <capability>,<capability>]'),
     'List applications that have all specified capabilities',
   )
   .example(

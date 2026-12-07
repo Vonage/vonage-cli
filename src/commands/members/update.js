@@ -63,14 +63,16 @@ export const handler = async (argv) => {
   const { SDK, conversationId, memberId } = argv;
 
   await makeSDKCall(
-    SDK.conversations.getMember.bind(SDK.conversations),
+    SDK.conversations,
+    'getMember',
     'Fetching member',
     conversationId,
     memberId,
   );
 
   const updatedMember = await makeSDKCall(
-    SDK.conversations.updateMember.bind(SDK.conversations),
+    SDK.conversations,
+    'updateMember',
     'Updating member',
     conversationId,
     memberId,

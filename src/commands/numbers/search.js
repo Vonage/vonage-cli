@@ -69,7 +69,8 @@ export const handler = async (argv) => {
   console.debug(features);
 
   const { count, numbers } = await makeSDKCall(
-    SDK.numbers.getAvailableNumbers.bind(SDK.numbers),
+    SDK.numbers,
+    'getAvailableNumbers',
     'Searching for numbers',
     {
       type: type,

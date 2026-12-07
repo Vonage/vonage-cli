@@ -33,7 +33,8 @@ export const handler = async (argv) => {
   console.info(`Modifying ${which} capability on application: ${id}`);
 
   const app = await makeSDKCall(
-    SDK.applications.getApplication.bind(SDK.applications),
+    SDK.applications,
+    'getApplication',
     'Fetching Application',
     id,
   );
@@ -42,7 +43,8 @@ export const handler = async (argv) => {
   updateVideo(app, argv);
 
   await makeSDKCall(
-    SDK.applications.updateApplication.bind(SDK.applications),
+    SDK.applications,
+    'updateApplication',
     `Adding ${which} capability to application ${id}`,
     app,
   );

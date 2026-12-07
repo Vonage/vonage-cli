@@ -75,7 +75,8 @@ export const handler = async (argv) => {
   };
 
   const newApplication = await makeSDKCall(
-    SDK.applications.createApplication.bind(SDK.applications),
+    SDK.applications,
+    'createApplication',
     'Creating Application',
     appData,
   );

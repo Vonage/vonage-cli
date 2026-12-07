@@ -358,7 +358,8 @@ export const handler = async (argv) => {
   }
 
   await makeSDKCall(
-    SDK.conversations.getConversation.bind(SDK.conversations),
+    SDK.conversations,
+    'getConversation',
     'Fetching conversation',
     conversationId,
   );
@@ -390,7 +391,8 @@ export const handler = async (argv) => {
 
   console.debug('Creating member', member);
   const createdMember = await makeSDKCall(
-    SDK.conversations.createMember.bind(SDK.conversations),
+    SDK.conversations,
+    'createMember',
     'Creating member',
     conversationId,
     member,

@@ -60,7 +60,8 @@ export const handler = async (argv) => {
   console.info('Purchase a number');
 
   const { numbers } = await makeSDKCall(
-    SDK.numbers.getAvailableNumbers.bind(SDK.numbers),
+    SDK.numbers,
+    'getAvailableNumbers',
     'Searching for numbers',
     {
       pattern: msisdn,
@@ -89,7 +90,8 @@ export const handler = async (argv) => {
   console.log('');
 
   await makeSDKCall(
-    SDK.numbers.buyNumber.bind(SDK.numbers),
+    SDK.numbers,
+    'buyNumber',
     'Purchasing number',
     {
       country: country,

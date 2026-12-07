@@ -29,7 +29,8 @@ export const handler = async (argv) => {
   console.info('Deleting user');
 
   const user = await makeSDKCall(
-    SDK.users.getUser.bind(SDK.users),
+    SDK.users,
+    'getUser',
     'Fetching User',
     id,
   );
@@ -42,7 +43,8 @@ export const handler = async (argv) => {
   }
 
   await makeSDKCall(
-    SDK.users.deleteUser.bind(SDK.users),
+    SDK.users,
+    'deleteUser',
     'Deleting user',
     user.id,
   );

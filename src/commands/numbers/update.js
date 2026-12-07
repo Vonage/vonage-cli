@@ -94,7 +94,8 @@ export const handler = async (argv) => {
   numberToUpdate.voiceStatusCallback = argv.voiceStatusCallback;
 
   await makeSDKCall(
-    SDK.numbers.updateNumber.bind(SDK.numbers),
+    SDK.numbers,
+    'updateNumber',
     'Updating number',
     numberToUpdate,
   );

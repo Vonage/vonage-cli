@@ -31,7 +31,8 @@ export const handler = async (argv) => {
   console.info('Deleting conversation');
 
   const conversation = await makeSDKCall(
-    SDK.conversations.getConversation.bind(SDK.conversations),
+    SDK.conversations,
+    'getConversation',
     'Fetching conversation',
     id,
   );
@@ -44,7 +45,8 @@ export const handler = async (argv) => {
 
 
   await makeSDKCall(
-    SDK.conversations.deleteConversation.bind(SDK.conversations),
+    SDK.conversations,
+    'deleteConversation',
     'Deleting conversation',
     conversation.id,
   );

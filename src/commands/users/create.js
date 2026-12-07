@@ -249,7 +249,8 @@ export const handler = async (argv) => {
   }));
 
   const createdUser = await makeSDKCall(
-    SDK.users.createUser.bind(SDK.users),
+    SDK.users,
+    'createUser',
     'Creating User',
     user,
   );

@@ -39,7 +39,8 @@ export const ttl = {
 
 export const sendMessage = async (SDK, message) => {
   const result = await makeSDKCall(
-    SDK.messages.send.bind(SDK.messages),
+    SDK.messages,
+    'send',
     `Sending ${message.channel}:${message.messageType} message to ${message.to}`,
     message,
   );

@@ -49,7 +49,8 @@ export const handler = async (argv) => {
   console.info(`Linking number ${requestedMsisdn} to application ${id}`);
 
   const app = await makeSDKCall(
-    SDK.applications.getApplication.bind(SDK.applications),
+    SDK.applications,
+    'getApplication',
     'Fetching Application',
     id,
   );
@@ -97,7 +98,8 @@ export const handler = async (argv) => {
   console.info('Linking number to application');
 
   const updateResult = await makeSDKCall(
-    SDK.numbers.updateNumber.bind(SDK.numbers),
+    SDK.numbers,
+    'updateNumber',
     'Linking number',
     {
       ...number,

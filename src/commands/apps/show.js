@@ -35,7 +35,8 @@ export const handler = async (argv) => {
   const { SDK, id } = argv;
 
   const app = await makeSDKCall(
-    SDK.applications.getApplication.bind(SDK.applications),
+    SDK.applications,
+    'getApplication',
     'Fetching Application',
     id,
   );

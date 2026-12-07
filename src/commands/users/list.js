@@ -53,7 +53,8 @@ export const handler = async (argv) => {
     console.debug(`Fetching ${pageSize} users with cursor: ${pageCursor}`);
     const response = Client.transformers.snakeCaseObjectKeys(
       await makeSDKCall(
-        SDK.users.getUserPage.bind(SDK.users),
+        SDK.users,
+        'getUserPage',
         !okToPage
           ? 'Fetching users'
           : 'Fetching more users',

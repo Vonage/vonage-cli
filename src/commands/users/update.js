@@ -54,7 +54,8 @@ export const handler = async (argv) => {
 
   const { SDK, id } = argv;
   const user = await makeSDKCall(
-    SDK.users.getUser.bind(SDK.users),
+    SDK.users,
+    'getUser',
     'Fetching User',
     id,
   );
@@ -83,7 +84,8 @@ export const handler = async (argv) => {
   console.debug('User to update:', userToUpdate);
 
   const updatedUser = await makeSDKCall(
-    SDK.users.updateUser.bind(SDK.users),
+    SDK.users,
+    'updateUser',
     'Updating User',
     userToUpdate,
   );

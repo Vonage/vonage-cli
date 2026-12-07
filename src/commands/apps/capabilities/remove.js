@@ -44,7 +44,8 @@ export const handler = async (argv) => {
   console.info(`Removing ${which} capability from application ${id}`);
 
   const app = await makeSDKCall(
-    SDK.applications.getApplication.bind(SDK.applications),
+    SDK.applications,
+    'getApplication',
     'Fetching Application',
     id,
   );
@@ -63,7 +64,8 @@ export const handler = async (argv) => {
   if (okToRemove) {
     app.capabilities[which === 'network_apis' ? 'networkApis' : which] = undefined;
     await makeSDKCall(
-      SDK.applications.updateApplication.bind(SDK.applications),
+      SDK.applications,
+      'updateApplication',
       `Removing ${which} capability from application ${id}`,
       app,
     );

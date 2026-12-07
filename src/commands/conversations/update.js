@@ -99,7 +99,8 @@ export const handler = async (argv) => {
     return;
   }
   const conversation = await makeSDKCall(
-    SDK.conversations.getConversation.bind(SDK.conversations),
+    SDK.conversations,
+    'getConversation',
     'Fetching conversation',
     argv.id,
   );
@@ -118,7 +119,8 @@ export const handler = async (argv) => {
 
   console.debug('Updated conversation', conversationToUpdate);
   const updatedConversation = makeSDKCall(
-    SDK.conversations.updateConversation.bind(SDK.conversations),
+    SDK.conversations,
+    'updateConversation',
     'Updating conversation',
     conversationToUpdate,
   );

@@ -81,7 +81,8 @@ export const handler = async (argv) => {
   }
 
   await makeSDKCall(
-    SDK.numbers.cancelNumber.bind(SDK.numbers),
+    SDK.numbers,
+    'cancelNumber',
     'Cancelling number',
     {
       country: country,

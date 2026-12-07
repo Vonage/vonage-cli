@@ -29,7 +29,8 @@ export const handler = async (argv) => {
   console.info('Showing conversation details');
 
   const conversation = await makeSDKCall(
-    SDK.conversations.getConversation.bind(SDK.conversations),
+    SDK.conversations,
+    'getConversation',
     'Fetching conversation',
     conversationId,
   );

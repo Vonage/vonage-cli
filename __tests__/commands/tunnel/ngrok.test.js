@@ -197,12 +197,12 @@ test('Command: vonage tunnel ngrok', { concurrency: 1 }, async (ctx) => {
     assert.deepStrictEqual(confirmMock.mock.calls[1 - 1].arguments, ['Are you sure you want to continue? [y/n]']);;
 
     assert.strictEqual(makeSDKCallMock.mock.callCount(), 3);
-    assert.strictEqual(makeSDKCallMock.mock.calls[0].arguments[1], 'Fetching Application');
-    assert.strictEqual(makeSDKCallMock.mock.calls[0].arguments[2], app.id);
-    assert.strictEqual(makeSDKCallMock.mock.calls[1].arguments[1], 'Updating application webhooks');
-    assert.deepStrictEqual(makeSDKCallMock.mock.calls[1].arguments[2], expectedUpdatedApp);
-    assert.strictEqual(makeSDKCallMock.mock.calls[2].arguments[1], 'Reverting application webhooks');
-    assert.deepStrictEqual(makeSDKCallMock.mock.calls[2].arguments[2], app);
+    assert.strictEqual(makeSDKCallMock.mock.calls[0].arguments[2], 'Fetching Application');
+    assert.strictEqual(makeSDKCallMock.mock.calls[0].arguments[3], app.id);
+    assert.strictEqual(makeSDKCallMock.mock.calls[1].arguments[2], 'Updating application webhooks');
+    assert.deepStrictEqual(makeSDKCallMock.mock.calls[1].arguments[3], expectedUpdatedApp);
+    assert.strictEqual(makeSDKCallMock.mock.calls[2].arguments[2], 'Reverting application webhooks');
+    assert.deepStrictEqual(makeSDKCallMock.mock.calls[2].arguments[3], app);
 
     assert.ok(ngrokForwardMock.mock.calls.some(({ arguments: callArguments }) => isDeepStrictEqual(callArguments, [{
       authtoken: 'cli-token',
@@ -309,7 +309,7 @@ test('Command: vonage tunnel ngrok', { concurrency: 1 }, async (ctx) => {
     assert.deepStrictEqual(confirmMock.mock.calls[2 - 1].arguments, ['‼️  Unable to verify the ngrok authentication token! This may cause the tunnel to not be created. Ok to proceed? [y/n]', { noForce: true }, ]);;
     assert.ok(exitMock.mock.calls.some(({ arguments: callArguments }) => isDeepStrictEqual(callArguments, [1])));;
     assert.strictEqual(makeSDKCallMock.mock.callCount(), 1);
-    assert.strictEqual(makeSDKCallMock.mock.calls[0].arguments[1], 'Fetching Application');
+    assert.strictEqual(makeSDKCallMock.mock.calls[0].arguments[2], 'Fetching Application');
     assert.strictEqual(ngrokForwardMock.mock.callCount(), 0);
     assert.strictEqual(spinnerMock.mock.callCount(), 0);
     assert.ok(console.error.mock.calls.some(({ arguments: callArguments }) => isDeepStrictEqual(callArguments, ['Cannot open ngrok tunnel without the ngrok authentication token'])));;
@@ -447,7 +447,7 @@ test('Command: vonage tunnel ngrok', { concurrency: 1 }, async (ctx) => {
     assert.strictEqual(ngrokDisconnectMock.mock.callCount(), 1);
     assert.strictEqual(ngrokKillMock.mock.callCount(), 1);
     assert.strictEqual(makeSDKCallMock.mock.callCount(), 3);
-    assert.strictEqual(makeSDKCallMock.mock.calls[2].arguments[1], 'Reverting application webhooks');
+    assert.strictEqual(makeSDKCallMock.mock.calls[2].arguments[2], 'Reverting application webhooks');
     assert.strictEqual(resetCursorMock.mock.callCount(), 1);
   });
 });

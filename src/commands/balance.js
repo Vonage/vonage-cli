@@ -32,7 +32,8 @@ export const handler = async (argv) => {
 
   // Get the account balance
   const balance = await makeSDKCall(
-    SDK.accounts.getBalance.bind(SDK.accounts),
+    SDK.accounts,
+    'getBalance',
     'Checking account balance',
   );
 

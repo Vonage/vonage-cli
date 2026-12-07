@@ -33,7 +33,8 @@ export const handler = async (argv) => {
   console.info('Showing user details');
 
   const user = await makeSDKCall(
-    SDK.users.getUser.bind(SDK.users),
+    SDK.users,
+    'getUser',
     'Fetching User',
     id,
   );
